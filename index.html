@@ -329,6 +329,16 @@ header{position:relative;padding-top:76px!important}
       <button type="button" onclick="halaqaAddStudent()">إضافة الطالب</button><p id="halaqaAddStudentStatus" class="muted" role="status"></p>
     </div>
     <div class="tile" style="margin-bottom:12px">
+      <h3>تعديل أو حذف طالب</h3>
+      <label for="halaqaManageStudent">اختر الطالب</label><select id="halaqaManageStudent"><option value="">اختر الطالب</option></select>
+      <label for="halaqaEditStudentName">الاسم الجديد (اتركه فارغاً إذا لا تريد تغييره)</label><input id="halaqaEditStudentName" maxlength="100" placeholder="الاسم الجديد">
+      <label for="halaqaEditStudentPin">الرقم السري الجديد (اتركه فارغاً إذا لا تريد تغييره)</label><input id="halaqaEditStudentPin" type="password" inputmode="numeric" minlength="4" maxlength="32" placeholder="4 خانات أو أكثر">
+      <button type="button" onclick="halaqaAdminUpdateStudent()">حفظ التعديلات</button>
+      <button type="button" class="secondary" style="margin-top:8px" onclick="halaqaAdminDeleteStudent()">حذف الطالب</button>
+      <p id="halaqaStudentManageStatus" class="muted" role="status" aria-live="polite"></p>
+      <p class="muted">تنبيه: حذف الطالب نهائي ويحذف معه سجل تسميعه.</p>
+    </div>
+    <div class="tile" style="margin-bottom:12px">
       <h3>إضافة تسميع أو ملاحظة</h3><label for="halaqaAssignmentStudent">الطالب</label><select id="halaqaAssignmentStudent"><option value="">اختر الطالب</option></select>
       <label for="halaqaAssignmentDate">تاريخ التسميع</label><input id="halaqaAssignmentDate" type="date">
       <label for="halaqaMemorization">الحفظ الجديد</label><textarea id="halaqaMemorization" rows="2" maxlength="500" placeholder="مثال: سورة البروج كاملة"></textarea>

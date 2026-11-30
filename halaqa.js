@@ -76,6 +76,8 @@ async function halaqaLoadDashboard() {
   const allStudents = halaqaDashboardCache.flatMap(c=>(c.students||[]).map(st=>({...st,class_title:c.title,code:c.code})));
   const studentSelect = $('halaqaAssignmentStudent');
   if (studentSelect) studentSelect.innerHTML = '<option value="">اختر الطالب</option>' + allStudents.map(st=>`<option value="${halaqaEscape(st.id)}">${halaqaEscape(st.name)} — ${halaqaEscape(st.class_title)}</option>`).join('');
+  const manageSelect = $('halaqaManageStudent');
+  if (manageSelect) { const previous = manageSelect.value; manageSelect.innerHTML = '<option value="">اختر الطالب</option>' + allStudents.map(st=>`<option value="${halaqaEscape(st.id)}">${halaqaEscape(st.name)} — ${halaqaEscape(st.class_title)}</option>`).join(''); if (allStudents.some(st=>st.id===previous)) manageSelect.value=previous; }
   const list = $('halaqaAdminList');
   if (list) list.innerHTML = halaqaDashboardCache.length ? halaqaDashboardCache.map(c=>`<div class="tile" style="margin:10px 0"><strong>${halaqaEscape(c.title)}</strong><p>كود الحلقة: <strong>${halaqaEscape(c.code)}</strong></p><p class="muted">عدد الطلاب: ${(c.students||[]).length}</p>${(c.students||[]).map(st=>`<div style="padding:6px 0;border-top:1px solid #e8e1d2">${halaqaEscape(st.name)}</div>`).join('')}</div>`).join('') : 'لم تنشئ أي حلقة بعد.';
 }
@@ -108,4 +110,34 @@ async function halaqaSaveAssignment() {
   if(error){console.warn(error);return halaqaSetStatus('halaqaAssignmentStatus','تعذر حفظ التسميع: '+error.message,true);}
   $('halaqaMemorization').value='';$('halaqaRevision').value='';$('halaqaNote').value='';
   halaqaSetStatus('halaqaAssignmentStatus','تم حفظ التسميع بنجاح، وسيظهر للطالب في صفحته.');
+}
+
+// تعديل بيانات الطالب أو تغيير رقمه السري
+async function halaqaAdminUpdateStudent() {
+  if (!(await halaqaIsAdmin())) return halaqaSetStatus('halaqaStudentManageStatus','غير مصرح لك بهذا الإجراء.',true);
+  const studentId = $('halaqaManageStudent')?.value;
+  const name = $('halaqaEditStudentName')?.value.trim() || '';
+  const pin = $('halaqaEditStudentPin')?.value || '';
+  if (!studentId) return halaqaSetStatus('halaqaStudentManageStatus','اختر الطالب أولاً.',true);
+  if (!name && !pin) return halaqaSetStatus('halaqaStudentManageStatus','أدخل الاسم الجديد أو الرقم السري الجديد.',true);
+  if (pin && pin.length < 4) return halaqaSetStatus('halaqaStudentManageStatus','الرقم السري يجب أن يكون 4 خانات على الأقل.',true);
+  const {error} = await sb.rpc('halaqa_admin_update_student',{p_student_id:studentId,p_name:name || null,p_pin:pin || null});
+  if (error) { console.warn(error); return halaqaSetStatus('halaqaStudentManageStatus','تعذر تعديل بيانات الطالب: '+error.message,true); }
+  $('halaqaEditStudentName').value=''; $('halaqaEditStudentPin').value='';
+  halaqaSetStatus('halaqaStudentManageStatus','تم تحديث بيانات الطالب بنجاح.');
+  await halaqaLoadDashboard();
+}
+
+// حذف الطالب نهائياً مع سجل تسميعه بعد تأكيد المعلم
+async function halaqaAdminDeleteStudent() {
+  if (!(await halaqaIsAdmin())) return halaqaSetStatus('halaqaStudentManageStatus','غير مصرح لك بهذا الإجراء.',true);
+  const studentId = $('halaqaManageStudent')?.value;
+  if (!studentId) return halaqaSetStatus('halaqaStudentManageStatus','اختر الطالب أولاً.',true);
+  const student = halaqaDashboardCache?.flatMap(c=>c.students||[]).find(s=>s.id===studentId);
+  const studentName = student?.name || 'هذا الطالب';
+  if (!confirm(`هل أنت متأكد من حذف ${studentName} نهائياً؟ سيتم حذف سجل تسميعه أيضاً ولا يمكن التراجع.`)) return;
+  const {error} = await sb.rpc('halaqa_admin_delete_student',{p_student_id:studentId});
+  if (error) { console.warn(error); return halaqaSetStatus('halaqaStudentManageStatus','تعذر حذف الطالب: '+error.message,true); }
+  halaqaSetStatus('halaqaStudentManageStatus','تم حذف الطالب وسجل تسميعه.');
+  await halaqaLoadDashboard();
 }
