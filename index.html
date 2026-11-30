@@ -294,10 +294,52 @@ header{position:relative;padding-top:76px!important}
     <button type="button" class="worship-card" onclick="go('quran')"><span style="font-size:27px">📖</span><strong>القرآن الكريم</strong><small>قراءة وبحث وورد يومي</small></button>
     <button type="button" class="worship-card" onclick="go('adhkar')"><span style="font-size:27px">🌿</span><strong>الأذكار</strong><small>أذكار الصباح والمساء وغيرها</small></button>
     <button type="button" class="worship-card" onclick="go('tasbeeh')"><span style="font-size:27px">📿</span><strong>المسبحة</strong><small>تسبيح إلكتروني ويدوي</small></button>
+    <button type="button" class="worship-card" onclick="go('halaqa')"><span style="font-size:27px">🕌</span><strong>الحلقة</strong><small>متابعة الحفظ والمراجعة مع المعلم</small></button>
     <button type="button" class="worship-card" id="expandedPathEntry" onclick="openExpandedPath()" style="grid-column:1/-1"><span style="font-size:27px">📚</span><strong>متابعة العبادات المتقدمة</strong><small>سجل تفصيلي للعبادات والإنجازات اليومية</small></button>
   </div>
 </div>
 </section>
+<section id="halaqa" class="view">
+  <div class="row" style="margin-bottom:10px"><button type="button" class="secondary" onclick="go('worship')">← رجوع إلى العبادات</button></div>
+  <div class="panel">
+    <div style="font-size:30px">📖</div><h2>حلقة القرآن الكريم</h2>
+    <p class="muted">تابع الحفظ والمراجعة والملاحظات التي يرسلها المعلم.</p>
+    <div id="halaqaStudentLogin">
+      <label for="halaqaCode">كود الحلقة</label><input id="halaqaCode" autocomplete="off" placeholder="أدخل كود الحلقة">
+      <button type="button" class="secondary" style="width:100%;margin-top:8px" onclick="halaqaLoadStudents()">عرض أسماء الطلاب</button>
+      <div id="halaqaNameArea" style="display:none;margin-top:12px">
+        <label for="halaqaStudentSelect">اسم الطالب</label><select id="halaqaStudentSelect"><option value="">اختر اسمك</option></select>
+        <label for="halaqaPin">الرقم السري</label><input id="halaqaPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="أدخل رقمك السري" maxlength="32">
+        <button type="button" class="gold" style="width:100%;margin-top:10px" onclick="halaqaStudentLogin()">دخول الحلقة</button>
+      </div>
+      <p id="halaqaStudentStatus" class="muted" role="status" aria-live="polite"></p>
+    </div>
+    <div id="halaqaStudentPage" style="display:none"></div>
+  </div>
+  <div class="panel" id="halaqaAdminPanel" style="display:none">
+    <h2>لوحة إدارة الحلقة</h2><p class="muted">هذه اللوحة تظهر لحساب إدارة الموقع فقط.</p>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>إنشاء حلقة</h3><label for="halaqaNewTitle">اسم الحلقة</label><input id="halaqaNewTitle" maxlength="80" placeholder="مثال: حلقة القرآن الكريم">
+      <button type="button" onclick="halaqaCreateClass()">إنشاء الحلقة</button><p id="halaqaCreateStatus" class="muted" role="status"></p>
+    </div>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>إضافة طالب</h3><label for="halaqaClassSelect">الحلقة</label><select id="halaqaClassSelect"><option value="">اختر الحلقة</option></select>
+      <label for="halaqaNewStudentName">اسم الطالب</label><input id="halaqaNewStudentName" maxlength="100" placeholder="اسم الطالب">
+      <label for="halaqaNewStudentPin">رقم سري للطالب</label><input id="halaqaNewStudentPin" type="password" inputmode="numeric" minlength="4" maxlength="32" placeholder="4 أرقام أو أكثر">
+      <button type="button" onclick="halaqaAddStudent()">إضافة الطالب</button><p id="halaqaAddStudentStatus" class="muted" role="status"></p>
+    </div>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>إضافة تسميع أو ملاحظة</h3><label for="halaqaAssignmentStudent">الطالب</label><select id="halaqaAssignmentStudent"><option value="">اختر الطالب</option></select>
+      <label for="halaqaAssignmentDate">تاريخ التسميع</label><input id="halaqaAssignmentDate" type="date">
+      <label for="halaqaMemorization">الحفظ الجديد</label><textarea id="halaqaMemorization" rows="2" maxlength="500" placeholder="مثال: سورة البروج كاملة"></textarea>
+      <label for="halaqaRevision">المراجعة</label><textarea id="halaqaRevision" rows="2" maxlength="500" placeholder="مثال: من سورة الطارق إلى سورة الناس"></textarea>
+      <label for="halaqaNote">ملاحظات المعلم</label><textarea id="halaqaNote" rows="2" maxlength="1000" placeholder="ملاحظات وتوجيهات للطالب"></textarea>
+      <button type="button" onclick="halaqaSaveAssignment()">حفظ التسميع</button><p id="halaqaAssignmentStatus" class="muted" role="status"></p>
+    </div>
+    <div><h3>الحلقات والطلاب</h3><div id="halaqaAdminList" class="muted">جارٍ تحميل البيانات...</div><button type="button" class="secondary" onclick="halaqaLoadDashboard()">تحديث القائمة</button></div>
+  </div>
+</section>
+
 <section id="expanded" class="view">
   <div class="row" style="margin-bottom:10px"><button type="button" class="secondary" onclick="go('worship')">← رجوع إلى العبادات</button></div>
   <div class="panel">
@@ -605,7 +647,7 @@ let pendingAccountNotice='';
 let pendingAccountReturnView='';
 let pendingAccountAction='';
 let lastCreatedFriendCode='';
-function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount()}
+function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
 function requireAccountForFeature(feature,returnView=''){pendingAccountNotice='🔐 '+feature+'؛ سجّل الدخول أو أنشئ حسابًا للمتابعة.';pendingAccountReturnView=returnView;go('account');updateAccount();setTimeout(()=>{const area=$('loggedOutArea');if(area)area.scrollIntoView({behavior:'smooth',block:'center'});},120);return false;}
 // Direct click handlers for each navigation button (more reliable on iOS Safari).
 document.querySelectorAll('#tabs button[data-view]').forEach(b=>{
@@ -2339,4 +2381,4 @@ async function enablePushNotifications() {
     if(btn)btn.disabled=false;
   }
 }
-</script></body></html>
+</script><script src="./halaqa.js"></script></body></html>
