@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hasib-nafsak-pwa-v8';
+const CACHE_NAME = 'hasib-nafsak-pwa-v9';
 const CORE_FILES = [
   './',
   './index.html', './halaqa.js', './adhan.m4a',

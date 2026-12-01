@@ -346,6 +346,33 @@ header{position:relative;padding-top:76px!important}
       <label for="halaqaNote">ملاحظات المعلم</label><textarea id="halaqaNote" rows="2" maxlength="1000" placeholder="ملاحظات وتوجيهات للطالب"></textarea>
       <button type="button" onclick="halaqaSaveAssignment()">حفظ التسميع</button><p id="halaqaAssignmentStatus" class="muted" role="status"></p>
     </div>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>تقييم تسميع الطالب</h3>
+      <label for="halaqaEvalStudent">الطالب</label><select id="halaqaEvalStudent"><option value="">اختر الطالب</option></select>
+      <label for="halaqaEvalDate">تاريخ التسميع</label><input id="halaqaEvalDate" type="date">
+      <p><strong>تقييم الحفظ</strong></p><select id="halaqaMemRating"><option value="">اختر التقييم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select>
+      <label for="halaqaMemErrors">أخطاء الحفظ</label><input id="halaqaMemErrors" type="number" min="0" step="1" value="0">
+      <label for="halaqaMemTeacherNote">ملاحظة المعلم على الحفظ</label><textarea id="halaqaMemTeacherNote" rows="2"></textarea>
+      <p><strong>تقييم المراجعة</strong></p><select id="halaqaRevRating"><option value="">اختر التقييم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select>
+      <label for="halaqaRevErrors">أخطاء المراجعة</label><input id="halaqaRevErrors" type="number" min="0" step="1" value="0">
+      <label for="halaqaRevTeacherNote">ملاحظة المعلم على المراجعة</label><textarea id="halaqaRevTeacherNote" rows="2"></textarea>
+      <label for="halaqaRecitationStatus">حالة التسميع</label><select id="halaqaRecitationStatus"><option value="completed">تم التسميع</option><option value="missed">لم يسمّع</option><option value="scheduled">مجدول</option></select>
+      <button type="button" onclick="halaqaSaveEvaluation()">حفظ التقييم</button><p id="halaqaEvalStatus" class="muted" role="status"></p>
+    </div>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>الحضور والغياب</h3>
+      <label for="halaqaAttendanceStudent">الطالب</label><select id="halaqaAttendanceStudent"><option value="">اختر الطالب</option></select>
+      <label for="halaqaAttendanceDate">التاريخ</label><input id="halaqaAttendanceDate" type="date">
+      <label for="halaqaAttendanceStatus">الحالة</label><select id="halaqaAttendanceStatus"><option>حاضر</option><option>غائب</option><option>متأخر</option><option>بعذر</option></select>
+      <label for="halaqaAttendanceNote">ملاحظة (اختياري)</label><input id="halaqaAttendanceNote" maxlength="300" placeholder="مثال: اعتذر مسبقاً">
+      <button type="button" onclick="halaqaSaveAttendance()">حفظ الحضور</button><p id="halaqaAttendanceMsg" class="muted" role="status"></p>
+    </div>
+    <div class="tile" style="margin-bottom:12px">
+      <h3>سجل اليوم حسب التاريخ</h3>
+      <label for="halaqaDayDate">اختر التاريخ</label><input id="halaqaDayDate" type="date">
+      <button type="button" class="secondary" onclick="halaqaLoadDayRegister()">عرض سجل اليوم</button>
+      <div id="halaqaDayRegister" class="muted" style="margin-top:10px"></div>
+    </div>
     <div><h3>الحلقات والطلاب</h3><div id="halaqaAdminList" class="muted">جارٍ تحميل البيانات...</div><button type="button" class="secondary" onclick="halaqaLoadDashboard()">تحديث القائمة</button></div>
   </div>
 </section>
