@@ -132,6 +132,29 @@ header{position:relative;padding-top:76px!important}
 .reminder-card h2{margin-bottom:8px}
 .reminder-card .row{margin-top:12px}
 
+
+/* أُنْس — واجهة الرفيق */
+.uns-home-card{background:linear-gradient(135deg,#f8f5e9,#e9f0e7);border:1px solid #d9dfcf;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #233c2c0a}
+.uns-home-card h2{margin:0 0 5px;color:#315541}
+.uns-home-card p{margin:0 0 12px;color:#627366;font-size:13px;line-height:1.8}
+.uns-open-btn{width:100%;background:linear-gradient(120deg,#315c48,#16745c);padding:13px}
+.uns-header{background:linear-gradient(135deg,#0a493b,#1b7158);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
+.uns-header h2{color:#f5e8c6;margin:0 0 5px;font-size:22px}
+.uns-header p{color:#e8f0e8;margin:0;line-height:1.8;font-size:13px}
+.uns-chat{height:min(48vh,440px);min-height:260px;overflow:auto;background:#fbfaf5;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.uns-message{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.85;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.uns-message.assistant{align-self:flex-start;background:#edf2e9;color:#294b39;border-bottom-right-radius:5px}
+.uns-message.user{align-self:flex-end;background:#0d5b48;color:#fff;border-bottom-left-radius:5px}
+.uns-compose{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.uns-compose textarea{flex:1;min-height:48px;max-height:120px;resize:vertical;margin:0}
+.uns-compose button{min-width:76px;min-height:48px}
+.uns-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.uns-suggestions button{font-size:12px;padding:8px 10px;background:#edf2e9;color:#315541;border:1px solid #d8e4d8}
+.uns-feature-card{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+.uns-feature-card h3{color:var(--g);margin-bottom:5px}
+.uns-status{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+@media(max-width:420px){.uns-compose button{min-width:64px;padding:10px}.uns-message{max-width:94%}}
+
 </style></head>
 <body>
 
@@ -181,6 +204,15 @@ header{position:relative;padding-top:76px!important}
   <div class="pill" style="background:#ffffff22;color:#fff">رحلتك الإيمانية</div>
   <h2>ابدأ يومك بخطوة 🌿</h2>
   <p>القليل الدائم خير من الكثير المنقطع. اختر عملًا صالحًا، واستعن بالله، وابدأ من جديد.</p>
+</div>
+
+<div class="uns-home-card">
+  <div class="row between" style="align-items:center">
+    <div><div class="challenge-kicker">رفيق رحلتك إلى الله</div><h2>أُنْس 🤍</h2></div>
+    <div style="font-size:34px" aria-hidden="true">🌿</div>
+  </div>
+  <p>تحدث مع أُنْس عن يومك، وراجع نفسك بلطف، ورتّب أهدافك القادمة.</p>
+  <button type="button" class="uns-open-btn" onclick="go('uns')">تحدث مع أُنْس</button>
 </div>
 
 <div class="panel next-prayer-home" role="button" tabindex="0"
@@ -573,6 +605,57 @@ header{position:relative;padding-top:76px!important}
   <div class="panel"><h3>11. التواصل والدعم</h3><p style="line-height:2">للتواصل مع المبدع أبو سعد أو إرسال اقتراح، ارجع إلى قسم الحساب واستخدم زر واتساب أو نموذج التعليقات والاقتراحات.</p><a href="https://whatsapp.com/channel/0029VbEIFVB5q08mEOf9a00G" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border-radius:12px;background:#16865b;color:white;text-decoration:none;font-weight:800">تابع قناة حاسب نفسك على واتساب</a></div>
   <div class="panel"><p class="muted" style="line-height:1.9">نسأل الله أن يجعل هذا العمل نافعًا، وأن يعيننا وإياكم على ذكره وشكره وحسن عبادته 🤍</p><button type="button" class="gold" onclick="go('account')" style="width:100%">العودة إلى الحساب</button></div>
 </section>
+
+<section id="uns" class="view">
+  <div class="row" style="margin-bottom:10px">
+    <button type="button" class="secondary" onclick="go('home')">← العودة للرئيسية</button>
+  </div>
+  <div class="uns-header">
+    <div style="font-size:30px;margin-bottom:5px" aria-hidden="true">🤍</div>
+    <h2>أُنْس</h2>
+    <p>رفيقك في يومك؛ يسمعك، ويحاورك، ويعينك على محاسبة نفسك بلطف.</p>
+  </div>
+  <div class="panel">
+    <div class="row between" style="align-items:center">
+      <h2 style="margin:0">مساحة الحديث</h2>
+      <span class="pill">رفيق ومحاسب يومي</span>
+    </div>
+    <div id="unsChat" class="uns-chat" aria-live="polite">
+      <div class="uns-message assistant">السلام عليكم ورحمة الله وبركاته 🌿
+أنا أُنْس، رفيقك في رحلتك.
+كيف حالك اليوم؟ تقدر تحكي لي عن يومك، أو نراجع عباداتك وأهدافك بهدوء، بدون لوم أو ضغط.</div>
+    </div>
+    <div class="uns-suggestions">
+      <button type="button" onclick="unsUseSuggestion('خلّنا نراجع يومي')">راجع يومي</button>
+      <button type="button" onclick="unsUseSuggestion('أحتاج أرتب أهدافي')">رتّب أهدافي</button>
+      <button type="button" onclick="unsUseSuggestion('أشعر بالتقصير وأحتاج تشجيعًا')">أحتاج تشجيعًا</button>
+    </div>
+    <div class="uns-compose">
+      <textarea id="unsInput" rows="2" maxlength="2000" placeholder="اكتب لأُنْس ما تحب..." aria-label="رسالتك إلى أُنْس" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();unsSendMessage()}"></textarea>
+      <button type="button" id="unsSendBtn" onclick="unsSendMessage()">إرسال</button>
+    </div>
+    <p id="unsStatus" class="uns-status" role="status">واجهة أُنْس جاهزة. يتطلب تشغيل المحادثة الذكية ربط خدمة آمنة على الخادم قبل الإطلاق.</p>
+  </div>
+  <div class="uns-feature-card">
+    <h3>خطتي اليومية ✨</h3>
+    <p class="muted" style="margin:0;line-height:1.8">مساحة لأهدافك ومهامك التي تختارها بنفسك، دون تكرار أدوات القرآن والأذكار الموجودة في الموقع.</p>
+    <button type="button" class="secondary" style="margin-top:10px;width:100%" onclick="unsOpenGoals()">إدارة أهدافي اليومية</button>
+    <div id="unsGoalsPanel" hidden style="margin-top:12px">
+      <label for="unsGoalInput">أضف مهمة شخصية</label>
+      <input id="unsGoalInput" maxlength="100" placeholder="مثال: صلة الرحم">
+      <button type="button" onclick="unsAddGoal()">إضافة المهمة</button>
+      <div id="unsGoalsList" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="uns-feature-card">
+    <h3>إنجازاتك مع أُنْس 🌟</h3>
+    <p class="muted" style="margin:0;line-height:1.8">شارات تشجيعية تظهر مع تقدمك، دون تكرار صفحة الإحصائيات الموجودة في الموقع.</p>
+    <div id="unsBadges" class="row" style="margin-top:10px">
+      <span class="pill">🌱 بداية خير</span><span class="pill">🤍 خطوة طيبة</span>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <div id="avatarCropModal" class="crop-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
@@ -593,6 +676,7 @@ header{position:relative;padding-top:76px!important}
 <button type="button" class="active" data-view="home"><span class="tabicon">⌂</span>الرئيسية</button>
 <button type="button" data-view="prayers"><span class="tabicon">☾</span>الصلاة</button>
 <button type="button" data-view="worship"><span class="tabicon">📖</span>العبادات</button>
+<button type="button" data-view="uns"><span class="tabicon">🤍</span>أُنْس</button>
 <button type="button" data-view="stats"><span class="tabicon">🏆</span>إنجازاتي</button>
 <button type="button" data-view="quiz"><span class="tabicon">؟</span>السؤال</button>
 <button type="button" data-view="account"><span class="tabicon">♙</span>الحساب</button>
@@ -650,6 +734,56 @@ let pendingAccountReturnView='';
 let pendingAccountAction='';
 let lastCreatedFriendCode='';
 function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
+
+// أُنْس: واجهة مستقلة. لا تُرسل الرسائل إلى أي جهة قبل إعداد نقطة اتصال آمنة.
+function unsUseSuggestion(value){const input=$('unsInput');if(input){input.value=value;input.focus();}}
+function unsAppendMessage(text,role){
+  const chat=$('unsChat');if(!chat)return;
+  const bubble=document.createElement('div');
+  bubble.className='uns-message '+(role==='user'?'user':'assistant');
+  bubble.textContent=text;
+  chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;
+}
+async function unsSendMessage(){
+  const input=$('unsInput'),status=$('unsStatus'),button=$('unsSendBtn');
+  if(!input||!input.value.trim())return;
+  const message=input.value.trim();
+  // لا نُظهر نجاح محادثة ذكاء اصطناعي قبل ربط الخادم فعليًا.
+  unsAppendMessage(message,'user');input.value='';
+  if(button)button.disabled=true;
+  if(status)status.textContent='واجهة المحادثة جاهزة، لكن خدمة الذكاء الاصطناعي لم تُربط بعد. لن نرسل رسالتك إلى أي خدمة قبل إعداد الاتصال الآمن.';
+  unsAppendMessage('وصلتني رسالتك 🤍 واجهة أُنْس جاهزة، وباقي ربط المحادثة الذكية من الخادم حتى أقدر أرد عليك فعلًا وبخصوصية.','assistant');
+  if(button)button.disabled=false;
+}
+function unsOpenGoals(){
+  const panel=$('unsGoalsPanel');if(panel)panel.hidden=!panel.hidden;
+  unsRenderGoals();
+}
+function unsGetGoals(){
+  try{const a=JSON.parse(localStorage.getItem('hasibUnsGoals')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
+}
+function unsRenderGoals(){
+  const box=$('unsGoalsList');if(!box)return;
+  const goals=unsGetGoals();
+  box.innerHTML='';
+  if(!goals.length){box.textContent='ما أضفت مهامًا بعد.';return;}
+  goals.forEach((g,i)=>{
+    const row=document.createElement('div');row.className='prayer';
+    const label=document.createElement('label');label.style.flex='1';
+    const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!g.done;
+    check.addEventListener('change',()=>{const list=unsGetGoals();if(list[i]){list[i].done=check.checked;localStorage.setItem('hasibUnsGoals',JSON.stringify(list));unsRenderGoals();}});
+    label.append(check,document.createTextNode(' '+g.text));
+    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف';
+    del.addEventListener('click',()=>{const list=unsGetGoals();list.splice(i,1);localStorage.setItem('hasibUnsGoals',JSON.stringify(list));unsRenderGoals();});
+    row.append(label,del);box.append(row);
+  });
+}
+function unsAddGoal(){
+  const input=$('unsGoalInput');if(!input||!input.value.trim())return;
+  const goals=unsGetGoals();goals.push({text:input.value.trim(),done:false,createdAt:new Date().toISOString()});
+  localStorage.setItem('hasibUnsGoals',JSON.stringify(goals));input.value='';unsRenderGoals();
+}
+
 function requireAccountForFeature(feature,returnView=''){pendingAccountNotice='🔐 '+feature+'؛ سجّل الدخول أو أنشئ حسابًا للمتابعة.';pendingAccountReturnView=returnView;go('account');updateAccount();setTimeout(()=>{const area=$('loggedOutArea');if(area)area.scrollIntoView({behavior:'smooth',block:'center'});},120);return false;}
 // Direct click handlers for each navigation button (more reliable on iOS Safari).
 document.querySelectorAll('#tabs button[data-view]').forEach(b=>{
