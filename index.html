@@ -2672,4 +2672,58 @@ async function halaqaEditAssignment(studentId,date){
  $('halaqaMemorization').value=row.memorization||''; $('halaqaRevision').value=row.revision||''; $('halaqaNote').value=row.note||''; halaqaResetRange('Mem');halaqaResetRange('Rev');
  halaqaOpenAdmin('assignment'); halaqaSetStatus('halaqaAssignmentStatus','عدّل البيانات ثم اضغط حفظ التسميع. سيتم تحديث سجل الطالب في التاريخ نفسه.');
 }
-</script></body></html>
+</script>
+<!-- أُنس: المساعد الذكي -->
+<style>
+#anasLauncher{position:fixed;right:16px;bottom:105px;z-index:12000;border:0;border-radius:999px;padding:12px 17px;background:#0d5b48;color:#fff;box-shadow:0 5px 20px #173b2b35;font-weight:800;font-size:14px}
+#anasWidget{position:fixed;inset:0;z-index:40000;background:#10251e88;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#anasWidget.open{display:flex}
+.anas-panel{width:min(560px,100%);height:min( min(720px,88dvh),720px);background:#fffdf7;border:1px solid #e8e0cf;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #0004}
+.anas-head{background:linear-gradient(120deg,#0a493b,#16745c);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.anas-head strong{font-size:18px}.anas-head small{display:block;color:#e6eadf;margin-top:3px}
+.anas-head button{background:#ffffff20;color:#fff;padding:7px 11px}
+#anasMessages{flex:1;overflow:auto;padding:14px;background:#f8f5ec;display:flex;flex-direction:column;gap:10px}
+.anas-msg{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.anas-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e8e0cf;border-bottom-right-radius:5px}
+.anas-msg.user{align-self:flex-end;background:#e4efe7;color:#174c3b;border-bottom-left-radius:5px}
+.anas-compose{padding:10px;background:#fffdf7;border-top:1px solid #e8e0cf;display:flex;gap:8px;align-items:flex-end}
+.anas-compose textarea{margin:0;min-height:46px;max-height:120px;resize:vertical;flex:1}
+.anas-compose button{min-height:46px;padding-inline:16px}
+#anasStatus{padding:0 13px 8px;background:#fffdf7;color:#718078;font-size:12px;min-height:18px}
+@media(max-width:480px){#anasWidget{padding:0}.anas-panel{height:88dvh;border-radius:22px 22px 0 0}.anas-msg{max-width:92%}}
+</style>
+<button id="anasLauncher" type="button" onclick="anasOpen()">✨ أُنس</button>
+<div id="anasWidget" role="dialog" aria-modal="true" aria-label="أُنس المساعد الذكي" onclick="if(event.target===this)anasClose()">
+ <div class="anas-panel">
+  <div class="anas-head"><div><strong>✨ أُنس</strong><small>رفيقك في حاسب نفسك</small></div><button type="button" onclick="anasClose()">إغلاق ✕</button></div>
+  <div id="anasMessages" aria-live="polite"><div class="anas-msg bot">يا هلا بك 🌿 أنا أُنس، أقدر أساعدك في استخدام حاسب نفسك، وتنظيم عباداتك، والإجابة عن الأسئلة العامة. وش ودك نبدأ فيه؟</div></div>
+  <div id="anasStatus">أُنس مساعد معلوماتي، وليس جهة للإفتاء.</div>
+  <div class="anas-compose"><textarea id="anasInput" rows="1" maxlength="2000" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();anasSend()}"></textarea><button id="anasSendBtn" type="button" onclick="anasSend()">إرسال</button></div>
+ </div>
+</div>
+<script>
+const ANAS_ENDPOINT=SUPABASE_URL+'/functions/v1/anas-chat';
+let anasHistory=[];
+function anasOpen(){document.getElementById('anasWidget').classList.add('open');setTimeout(()=>document.getElementById('anasInput')?.focus(),100)}
+function anasClose(){document.getElementById('anasWidget').classList.remove('open')}
+function anasAddMessage(role,text){const box=document.getElementById('anasMessages'),node=document.createElement('div');node.className='anas-msg '+(role==='user'?'user':'bot');node.textContent=text;box.appendChild(node);box.scrollTop=box.scrollHeight}
+async function anasSend(){
+ const input=document.getElementById('anasInput'),btn=document.getElementById('anasSendBtn'),status=document.getElementById('anasStatus');
+ const message=input.value.trim();if(!message||btn.disabled)return;
+ if(!sb){status.textContent='تعذر الاتصال بالخدمة حالياً.';return;}
+ const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+ const token=sessionData?.session?.access_token;
+ if(sessionError||!token){status.textContent='سجّل الدخول إلى حسابك أولاً لاستخدام أُنس.';return;}
+ anasAddMessage('user',message);input.value='';btn.disabled=true;btn.textContent='...';status.textContent='أُنس يجهّز لك الرد';
+ anasHistory.push({role:'user',content:message});
+ try{
+  const response=await fetch(ANAS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_KEY},body:JSON.stringify({messages:anasHistory.slice(-12)})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||payload.message||'تعذر الحصول على رد من أُنس.');
+  const answer=String(payload.reply||'ما قدرت أجهز الرد الآن، جرّب مرة ثانية.');
+  anasHistory.push({role:'assistant',content:answer});anasAddMessage('assistant',answer);status.textContent='';
+ }catch(error){anasHistory.pop();status.textContent=error.message||'حدث خطأ في الاتصال.';}
+ finally{btn.disabled=false;btn.textContent='إرسال';input.focus();}
+}
+</script>
+</body></html>
