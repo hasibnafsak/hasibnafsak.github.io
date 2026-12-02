@@ -134,15 +134,11 @@ header{position:relative;padding-top:76px!important}
 
 
 /* أُنْس — واجهة الرفيق */
-.uns-home-card{background:linear-gradient(135deg,#f8f5e9,#e9f0e7);border:1px solid #d9dfcf;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #233c2c0a}
-.uns-home-card h2{margin:0 0 5px;color:#315541}
-.uns-home-card p{margin:0 0 12px;color:#627366;font-size:13px;line-height:1.8}
-.uns-open-btn{width:100%;background:linear-gradient(120deg,#315c48,#16745c);padding:13px}
 .uns-header{background:linear-gradient(135deg,#0a493b,#1b7158);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
 .uns-header h2{color:#f5e8c6;margin:0 0 5px;font-size:22px}
 .uns-header p{color:#e8f0e8;margin:0;line-height:1.8;font-size:13px}
 .uns-chat{height:min(48vh,440px);min-height:260px;overflow:auto;background:#fbfaf5;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.uns-message{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.85;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.uns-message{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.9;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-align:right;unicode-bidi:plaintext}
 .uns-message.assistant{align-self:flex-start;background:#edf2e9;color:#294b39;border-bottom-right-radius:5px}
 .uns-message.user{align-self:flex-end;background:#0d5b48;color:#fff;border-bottom-left-radius:5px}
 .uns-compose{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
@@ -204,15 +200,6 @@ header{position:relative;padding-top:76px!important}
   <div class="pill" style="background:#ffffff22;color:#fff">رحلتك الإيمانية</div>
   <h2>ابدأ يومك بخطوة 🌿</h2>
   <p>القليل الدائم خير من الكثير المنقطع. اختر عملًا صالحًا، واستعن بالله، وابدأ من جديد.</p>
-</div>
-
-<div class="uns-home-card">
-  <div class="row between" style="align-items:center">
-    <div><div class="challenge-kicker">رفيق رحلتك إلى الله</div><h2>أُنْس 🤍</h2></div>
-    <div style="font-size:34px" aria-hidden="true">🌿</div>
-  </div>
-  <p>تحدث مع أُنْس عن يومك، وراجع نفسك بلطف، ورتّب أهدافك القادمة.</p>
-  <button type="button" class="uns-open-btn" onclick="go('uns')">تحدث مع أُنْس</button>
 </div>
 
 <div class="panel next-prayer-home" role="button" tabindex="0"
@@ -727,11 +714,34 @@ function go(id){const target=$(id);if(!target)return;document.querySelectorAll('
 // أُنْس: محادثة مرتبطة بدالة Supabase آمنة؛ لا يوضع مفتاح OpenAI في المتصفح.
 let unsConversation = [];
 function unsUseSuggestion(value){const input=$("unsInput");if(input){input.value=value;input.focus();}}
+function unsCleanResponse(value){
+  let text=String(value??"").replace(/\r\n?/g,"\n");
+  // Normalize common HTML line-break and paragraph tags returned by language models.
+  text=text.replace(/<\s*br\s*\/?\s*>/gi,"\n")
+    .replace(/<\s*\/\s*p\s*>/gi,"\n\n")
+    .replace(/<\s*p(?:\s[^>]*)?>/gi,"")
+    .replace(/<\s*li(?:\s[^>]*)?>/gi,"- ")
+    .replace(/<\s*\/\s*li\s*>/gi,"\n")
+    .replace(/<\s*\/\s*(ul|ol)\s*>/gi,"\n")
+    .replace(/<\s*(ul|ol)(?:\s[^>]*)?>/gi,"");
+  // Strip only remaining HTML-like tags; output is inserted as text, never as HTML.
+  text=text.replace(/<\/?(?:strong|b|em|i|u|code|pre|div|span)(?:\s[^>]*)?>/gi,"");
+  // Convert Markdown headings and emphasis to clean readable plain text.
+  text=text.replace(/^\s{0,3}#{1,6}\s*/gm,"")
+    .replace(/^\s*[-*+]\s+/gm,"• ")
+    .replace(/^\s*\d+[.)、]\s+/gm,(m)=>m.trim()+" ")
+    .replace(/\*\*(.*?)\*\*/g,"$1")
+    .replace(/__(.*?)__/g,"$1")
+    .replace(/`{1,3}/g,"");
+  text=text.replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'");
+  text=text.replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+  return text;
+}
 function unsAppendMessage(text,role){
   const chat=$("unsChat");if(!chat)return;
   const bubble=document.createElement("div");
   bubble.className="uns-message "+(role==="user"?"user":"assistant");
-  bubble.textContent=text;
+  bubble.textContent=role==="assistant"?unsCleanResponse(text):String(text??"");
   chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;
 }
 async function unsSendMessage(){
