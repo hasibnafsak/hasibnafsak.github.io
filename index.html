@@ -748,7 +748,7 @@ async function unsSendMessage(){
   if(button)button.disabled=true;
   if(status)status.textContent="أُنْس يقرأ رسالتك ويرتب لك الرد…";
   try{
-    const {data,error}=await sb.functions.invoke("uns-chat",{body:{messages:unsConversation.slice(-12)}});
+    const {data,error}=await sb.functions.invoke("uns-chat-",{body:{messages:unsConversation.slice(-12)}});
     if(error)throw error;
     if(!data||typeof data.reply!=="string"||!data.reply.trim())throw new Error(data?.error||"لم يصل رد من أُنْس.");
     unsConversation.push({role:"assistant",content:data.reply});
