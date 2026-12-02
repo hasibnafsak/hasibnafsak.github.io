@@ -634,18 +634,7 @@ header{position:relative;padding-top:76px!important}
       <textarea id="unsInput" rows="2" maxlength="2000" placeholder="اكتب لأُنْس ما تحب..." aria-label="رسالتك إلى أُنْس" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();unsSendMessage()}"></textarea>
       <button type="button" id="unsSendBtn" onclick="unsSendMessage()">إرسال</button>
     </div>
-    <p id="unsStatus" class="uns-status" role="status">واجهة أُنْس جاهزة. يتطلب تشغيل المحادثة الذكية ربط خدمة آمنة على الخادم قبل الإطلاق.</p>
-  </div>
-  <div class="uns-feature-card">
-    <h3>خطتي اليومية ✨</h3>
-    <p class="muted" style="margin:0;line-height:1.8">مساحة لأهدافك ومهامك التي تختارها بنفسك، دون تكرار أدوات القرآن والأذكار الموجودة في الموقع.</p>
-    <button type="button" class="secondary" style="margin-top:10px;width:100%" onclick="unsOpenGoals()">إدارة أهدافي اليومية</button>
-    <div id="unsGoalsPanel" hidden style="margin-top:12px">
-      <label for="unsGoalInput">أضف مهمة شخصية</label>
-      <input id="unsGoalInput" maxlength="100" placeholder="مثال: صلة الرحم">
-      <button type="button" onclick="unsAddGoal()">إضافة المهمة</button>
-      <div id="unsGoalsList" style="margin-top:8px"></div>
-    </div>
+    <p id="unsStatus" class="uns-status" role="status">المحادثة متاحة بعد تسجيل الدخول ونشر خدمة أُنْس في Supabase.</p>
   </div>
   <div class="uns-feature-card">
     <h3>إنجازاتك مع أُنْس 🌟</h3>
@@ -735,53 +724,45 @@ let pendingAccountAction='';
 let lastCreatedFriendCode='';
 function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
 
-// أُنْس: واجهة مستقلة. لا تُرسل الرسائل إلى أي جهة قبل إعداد نقطة اتصال آمنة.
-function unsUseSuggestion(value){const input=$('unsInput');if(input){input.value=value;input.focus();}}
+// أُنْس: محادثة مرتبطة بدالة Supabase آمنة؛ لا يوضع مفتاح OpenAI في المتصفح.
+let unsConversation = [];
+function unsUseSuggestion(value){const input=$("unsInput");if(input){input.value=value;input.focus();}}
 function unsAppendMessage(text,role){
-  const chat=$('unsChat');if(!chat)return;
-  const bubble=document.createElement('div');
-  bubble.className='uns-message '+(role==='user'?'user':'assistant');
+  const chat=$("unsChat");if(!chat)return;
+  const bubble=document.createElement("div");
+  bubble.className="uns-message "+(role==="user"?"user":"assistant");
   bubble.textContent=text;
   chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;
 }
 async function unsSendMessage(){
-  const input=$('unsInput'),status=$('unsStatus'),button=$('unsSendBtn');
-  if(!input||!input.value.trim())return;
+  const input=$("unsInput"),status=$("unsStatus"),button=$("unsSendBtn");
+  if(!input||!input.value.trim()||button?.disabled)return;
   const message=input.value.trim();
-  // لا نُظهر نجاح محادثة ذكاء اصطناعي قبل ربط الخادم فعليًا.
-  unsAppendMessage(message,'user');input.value='';
+  if(message.length>2000){if(status)status.textContent="الرسالة طويلة؛ اختصرها إلى 2000 حرف.";return;}
+  if(!sb){if(status)status.textContent="تعذر الاتصال بالخدمة الآن.";return;}
+  const user=await currentUser();
+  if(!user){if(status)status.textContent="سجّل الدخول من قسم «الحساب» أولًا، ثم ارجع إلى أُنْس.";return;}
+  input.value="";
+  unsAppendMessage(message,"user");
+  unsConversation.push({role:"user",content:message});
   if(button)button.disabled=true;
-  if(status)status.textContent='واجهة المحادثة جاهزة، لكن خدمة الذكاء الاصطناعي لم تُربط بعد. لن نرسل رسالتك إلى أي خدمة قبل إعداد الاتصال الآمن.';
-  unsAppendMessage('وصلتني رسالتك 🤍 واجهة أُنْس جاهزة، وباقي ربط المحادثة الذكية من الخادم حتى أقدر أرد عليك فعلًا وبخصوصية.','assistant');
-  if(button)button.disabled=false;
-}
-function unsOpenGoals(){
-  const panel=$('unsGoalsPanel');if(panel)panel.hidden=!panel.hidden;
-  unsRenderGoals();
-}
-function unsGetGoals(){
-  try{const a=JSON.parse(localStorage.getItem('hasibUnsGoals')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
-}
-function unsRenderGoals(){
-  const box=$('unsGoalsList');if(!box)return;
-  const goals=unsGetGoals();
-  box.innerHTML='';
-  if(!goals.length){box.textContent='ما أضفت مهامًا بعد.';return;}
-  goals.forEach((g,i)=>{
-    const row=document.createElement('div');row.className='prayer';
-    const label=document.createElement('label');label.style.flex='1';
-    const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!g.done;
-    check.addEventListener('change',()=>{const list=unsGetGoals();if(list[i]){list[i].done=check.checked;localStorage.setItem('hasibUnsGoals',JSON.stringify(list));unsRenderGoals();}});
-    label.append(check,document.createTextNode(' '+g.text));
-    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف';
-    del.addEventListener('click',()=>{const list=unsGetGoals();list.splice(i,1);localStorage.setItem('hasibUnsGoals',JSON.stringify(list));unsRenderGoals();});
-    row.append(label,del);box.append(row);
-  });
-}
-function unsAddGoal(){
-  const input=$('unsGoalInput');if(!input||!input.value.trim())return;
-  const goals=unsGetGoals();goals.push({text:input.value.trim(),done:false,createdAt:new Date().toISOString()});
-  localStorage.setItem('hasibUnsGoals',JSON.stringify(goals));input.value='';unsRenderGoals();
+  if(status)status.textContent="أُنْس يقرأ رسالتك ويرتب لك الرد…";
+  try{
+    const {data,error}=await sb.functions.invoke("uns-chat",{body:{messages:unsConversation.slice(-12)}});
+    if(error)throw error;
+    if(!data||typeof data.reply!=="string"||!data.reply.trim())throw new Error(data?.error||"لم يصل رد من أُنْس.");
+    unsConversation.push({role:"assistant",content:data.reply});
+    unsAppendMessage(data.reply,"assistant");
+    if(status)status.textContent="أنا معك، خذ راحتك 🤍";
+  }catch(error){
+    console.warn("Unas chat error:",error);
+    unsConversation.pop();
+    const detail=String(error?.message||"");
+    if(status)status.textContent=detail.includes("FunctionsHttpError")||detail.includes("404")
+      ?"خدمة أُنْس لم تُنشر بعد أو اسمها غير صحيح. تأكد من نشر uns-chat في Supabase."
+      :"ما قدرت أوصل لأُنْس الآن. تأكد من اتصال الإنترنت وإعدادات الخدمة، ثم حاول مرة ثانية.";
+    input.value=message;
+  }finally{if(button)button.disabled=false;}
 }
 
 function requireAccountForFeature(feature,returnView=''){pendingAccountNotice='🔐 '+feature+'؛ سجّل الدخول أو أنشئ حسابًا للمتابعة.';pendingAccountReturnView=returnView;go('account');updateAccount();setTimeout(()=>{const area=$('loggedOutArea');if(area)area.scrollIntoView({behavior:'smooth',block:'center'});},120);return false;}
