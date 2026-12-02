@@ -325,6 +325,7 @@ header{position:relative;padding-top:76px!important}
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('assignment')">📖<strong>تسجيل التسميع</strong><small>حفظ ومراجعة حسب التاريخ</small></button>
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('history')">🔎<strong>سجل التسميع</strong><small>بحث بالتاريخ والطالب وتعديل</small></button>
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('reports')">📊<strong>التقارير</strong><small>ملخص الحلقة</small></button>
+      <button type="button" class="worship-card" onclick="halaqaOpenAdmin('ranking');halaqaLoadAdminRanking()">🏆<strong>ترتيب الالتزام</strong><small>ترتيب جميع طلاب الحلقة</small></button>
     </div>
     <div class="tile halaqa-admin-section" id="halaqaSectionStudents" style="display:none;margin-bottom:12px">
       <h3>إدارة الطلاب والحلقات</h3>
@@ -337,6 +338,7 @@ header{position:relative;padding-top:76px!important}
     <div class="tile halaqa-admin-section" id="halaqaSectionAttendance" style="display:none;margin-bottom:12px"><h3>التحضير والحضور والغياب</h3><label for="halaqaAttendanceStudent">الطالب</label><select id="halaqaAttendanceStudent"><option value="">اختر الطالب</option></select><label for="halaqaAttendanceDate">التاريخ</label><input id="halaqaAttendanceDate" type="date"><label for="halaqaAttendanceStatus">الحالة</label><select id="halaqaAttendanceStatus"><option>حاضر</option><option>غائب</option><option>متأخر</option><option>بعذر</option></select><label for="halaqaAttendanceNote">ملاحظة (اختياري)</label><input id="halaqaAttendanceNote" maxlength="300"><button onclick="halaqaSaveAttendance()">حفظ التحضير</button><p id="halaqaAttendanceMsg" class="muted"></p></div>
     <div class="tile halaqa-admin-section" id="halaqaSectionHistory" style="display:none;margin-bottom:12px"><h3>البحث في سجل التسميع حسب التاريخ</h3><label for="halaqaDayDate">التاريخ</label><input id="halaqaDayDate" type="date"><button class="secondary" onclick="halaqaLoadDayRegister()">عرض سجل التاريخ</button><div id="halaqaDayRegister" style="margin-top:10px"></div></div>
     <div class="tile halaqa-admin-section" id="halaqaSectionReports" style="display:none;margin-bottom:12px"><h3>ملخص الحلقة</h3><p>اختر التاريخ من سجل التسميع لعرض أسماء الطلاب والحفظ والمراجعة والتقييم والحضور في ذلك اليوم.</p><button class="secondary" onclick="halaqaOpenAdmin('history')">فتح سجل التسميع</button></div>
+    <div class="tile halaqa-admin-section" id="halaqaSectionRanking" style="display:none;margin-bottom:12px"><h3>🏆 ترتيب الالتزام في الحلقة</h3><label for="halaqaRankingClass">الحلقة</label><select id="halaqaRankingClass"><option value="">اختر الحلقة</option></select><button type="button" class="secondary" onclick="halaqaLoadAdminRanking()">تحديث الترتيب</button><div id="halaqaAdminRankingList" style="margin-top:12px"><p class="muted">اختر الحلقة لعرض ترتيب الطلاب.</p></div><p class="muted" style="font-size:12px">الترتيب حسب نسبة الحضور أولاً، ثم عدد التسميعات المنجزة عند التعادل.</p></div>
   </div>
 </section>
 
@@ -2505,6 +2507,17 @@ function halaqaStudentLogout() {
   if ($('halaqaStudentLogin')) $('halaqaStudentLogin').style.display='block';
   halaqaSetStatus('halaqaStudentStatus','تم تسجيل الخروج من الحلقة.');
 }
+async function halaqaLoadAdminRanking(){
+  const box=$('halaqaAdminRankingList'), classId=$('halaqaRankingClass')?.value;
+  if(!box)return;
+  if(!(await halaqaIsAdmin())){box.textContent='غير مصرح لك بعرض الترتيب.';return;}
+  if(!classId){box.textContent='اختر الحلقة أولاً.';return;}
+  box.textContent='جارٍ تحميل ترتيب الطلاب...';
+  const {data,error}=await sb.rpc('halaqa_admin_commitment_ranking',{p_halaqa_id:classId});
+  if(error||!data?.success){box.textContent='تعذر تحميل الترتيب: '+(error?.message||'حدث خطأ');return;}
+  const rows=Array.isArray(data.ranking)?data.ranking:[];
+  box.innerHTML=rows.length?rows.map((r,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'} <strong>${halaqaEscape(r.name)}</strong></span><span style="text-align:left"><strong>${halaqaEscape(r.attendance_rate)}٪ حضور</strong><br><small class="muted">${halaqaEscape(r.completed_recitations)} تسميعات</small></span></div>`).join(''):'<p class="muted">لا توجد بيانات طلاب في هذه الحلقة.</p>';
+}
 async function halaqaLoadDashboard() {
   if (!(await halaqaIsAdmin())) { halaqaSetStatus('halaqaCreateStatus','غير مصرح لك بإدارة الحلقات.',true); return; }
   const {data,error} = await sb.rpc('halaqa_admin_dashboard');
@@ -2512,6 +2525,7 @@ async function halaqaLoadDashboard() {
   halaqaDashboardCache = Array.isArray(data) ? data : (data?.classes || []);
   const classSelect = $('halaqaClassSelect');
   if (classSelect) classSelect.innerHTML = '<option value="">اختر الحلقة</option>' + halaqaDashboardCache.map(c=>`<option value="${halaqaEscape(c.id)}">${halaqaEscape(c.title)} — ${halaqaEscape(c.code)}</option>`).join('');
+  const rankingClass=$('halaqaRankingClass'); if(rankingClass){const old=rankingClass.value;rankingClass.innerHTML='<option value="">اختر الحلقة</option>'+halaqaDashboardCache.map(c=>`<option value="${halaqaEscape(c.id)}">${halaqaEscape(c.title)}</option>`).join('');if(halaqaDashboardCache.some(c=>c.id===old))rankingClass.value=old;}
   const allStudents = halaqaDashboardCache.flatMap(c=>(c.students||[]).map(st=>({...st,class_title:c.title,code:c.code})));
   const studentSelect = $('halaqaAssignmentStudent');
   if (studentSelect) studentSelect.innerHTML = '<option value="">اختر الطالب</option>' + allStudents.map(st=>`<option value="${halaqaEscape(st.id)}">${halaqaEscape(st.name)} — ${halaqaEscape(st.class_title)}</option>`).join('');
