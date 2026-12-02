@@ -381,16 +381,16 @@ header{position:relative;padding-top:76px!important}
       <label for="halaqaAssignmentDate">تاريخ التسميع</label><input id="halaqaAssignmentDate" type="date">
       <div class="halaqa-recitation-card">
         <h3>📖 الحفظ الجديد</h3>
-        <label for="halaqaMemSurah">السورة</label><select id="halaqaMemSurah" onchange="halaqaToggleRange('Mem')"><option value="">اختر السورة</option></select>
-        <label for="halaqaMemMode">المطلوب</label><select id="halaqaMemMode" onchange="halaqaToggleRange('Mem')"><option value="full">السورة كاملة</option><option value="range">من آية إلى آية</option></select>
-        <div id="halaqaMemRange" class="halaqa-range" style="display:none"><div><label for="halaqaMemFrom">من آية</label><input id="halaqaMemFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaMemTo">إلى آية</label><input id="halaqaMemTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
+        <div class="halaqa-range"><div><label for="halaqaMemSurahFrom">من سورة</label><select id="halaqaMemSurahFrom"><option value="">اختر السورة</option></select></div><div><label for="halaqaMemSurahTo">إلى سورة</label><select id="halaqaMemSurahTo"><option value="">اختر السورة</option></select></div></div>
+        <label for="halaqaMemMode">نطاق التسميع</label><select id="halaqaMemMode" onchange="halaqaToggleRange('Mem')"><option value="full">السور كاملة</option><option value="range">تحديد الآيات من البداية إلى النهاية</option></select>
+        <div id="halaqaMemRange" class="halaqa-range" style="display:none"><div><label for="halaqaMemFrom">من آية في السورة الأولى</label><input id="halaqaMemFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaMemTo">إلى آية في السورة الأخيرة</label><input id="halaqaMemTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
         <div class="halaqa-evaluation-inline"><strong>⭐ تقييم الحفظ</strong><div class="halaqa-eval-grid"><div><label for="halaqaMemRating">التقييم</label><select id="halaqaMemRating"><option value="">لم يقيّم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select></div><div><label for="halaqaMemErrors">عدد الأخطاء</label><input id="halaqaMemErrors" type="number" min="0" value="0" inputmode="numeric"></div></div><label for="halaqaMemTeacherNote">ملاحظة على الحفظ (اختياري)</label><textarea id="halaqaMemTeacherNote" rows="2"></textarea></div>
       </div>
       <div class="halaqa-recitation-card">
         <h3>🔁 المراجعة</h3>
-        <label for="halaqaRevSurah">السورة</label><select id="halaqaRevSurah" onchange="halaqaToggleRange('Rev')"><option value="">اختر السورة</option></select>
-        <label for="halaqaRevMode">المطلوب</label><select id="halaqaRevMode" onchange="halaqaToggleRange('Rev')"><option value="full">السورة كاملة</option><option value="range">من آية إلى آية</option></select>
-        <div id="halaqaRevRange" class="halaqa-range" style="display:none"><div><label for="halaqaRevFrom">من آية</label><input id="halaqaRevFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaRevTo">إلى آية</label><input id="halaqaRevTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
+        <div class="halaqa-range"><div><label for="halaqaRevSurahFrom">من سورة</label><select id="halaqaRevSurahFrom"><option value="">اختر السورة</option></select></div><div><label for="halaqaRevSurahTo">إلى سورة</label><select id="halaqaRevSurahTo"><option value="">اختر السورة</option></select></div></div>
+        <label for="halaqaRevMode">نطاق التسميع</label><select id="halaqaRevMode" onchange="halaqaToggleRange('Rev')"><option value="full">السور كاملة</option><option value="range">تحديد الآيات من البداية إلى النهاية</option></select>
+        <div id="halaqaRevRange" class="halaqa-range" style="display:none"><div><label for="halaqaRevFrom">من آية في السورة الأولى</label><input id="halaqaRevFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaRevTo">إلى آية في السورة الأخيرة</label><input id="halaqaRevTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
         <div class="halaqa-evaluation-inline"><strong>⭐ تقييم المراجعة</strong><div class="halaqa-eval-grid"><div><label for="halaqaRevRating">التقييم</label><select id="halaqaRevRating"><option value="">لم يقيّم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select></div><div><label for="halaqaRevErrors">عدد الأخطاء</label><input id="halaqaRevErrors" type="number" min="0" value="0" inputmode="numeric"></div></div><label for="halaqaRevTeacherNote">ملاحظة على المراجعة (اختياري)</label><textarea id="halaqaRevTeacherNote" rows="2"></textarea></div>
       </div>
       <label for="halaqaNote">ملاحظة عامة للطالب (اختياري)</label><textarea id="halaqaNote" rows="2"></textarea>
@@ -2601,25 +2601,47 @@ const HALAQA_SURAH_NAMES = [
 ];
 const HALAQA_SURAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 function halaqaInitSurahSelects(){
-  ['halaqaMemSurah','halaqaRevSurah'].forEach(id=>{const el=$(id);if(!el||el.options.length>1)return;el.innerHTML='<option value="">اختر السورة</option>'+HALAQA_SURAH_NAMES.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');});
+  ['halaqaMemSurahFrom','halaqaMemSurahTo','halaqaRevSurahFrom','halaqaRevSurahTo'].forEach(id=>{
+    const el=$(id); if(!el||el.options.length>1)return;
+    el.innerHTML='<option value="">اختر السورة</option>'+HALAQA_SURAH_NAMES.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+  });
 }
-function halaqaToggleRange(prefix){const mode=$(`halaqa${prefix}Mode`)?.value;const box=$(`halaqa${prefix}Range`);if(box)box.style.display=mode==='range'?'grid':'none';}
+function halaqaToggleRange(prefix){
+  const mode=$(`halaqa${prefix}Mode`)?.value;
+  const box=$(`halaqa${prefix}Range`);
+  if(box)box.style.display=mode==='range'?'grid':'none';
+}
 function halaqaBuildRecitation(prefix){
-  const surahId=Number($(`halaqa${prefix}Surah`)?.value||0);if(!surahId)return '';
-  const name=HALAQA_SURAH_NAMES[surahId-1],mode=$(`halaqa${prefix}Mode`)?.value||'full';
-  if(mode==='full')return `سورة ${name} كاملة`;
-  const from=Number($(`halaqa${prefix}From`)?.value),to=Number($(`halaqa${prefix}To`)?.value),max=HALAQA_SURAH_COUNTS[surahId-1];
-  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>max)throw new Error(`تحقق من أرقام آيات سورة ${name}؛ عدد آياتها ${max}.`);
-  return `سورة ${name}، من الآية ${from} إلى الآية ${to}`;
+  const fromId=Number($(`halaqa${prefix}SurahFrom`)?.value||0);
+  const toId=Number($(`halaqa${prefix}SurahTo`)?.value||0);
+  if(!fromId&&!toId)return '';
+  if(!fromId||!toId)throw new Error('اختر سورة البداية وسورة النهاية.');
+  if(toId<fromId)throw new Error('سورة النهاية يجب أن تكون بعد سورة البداية أو نفسها.');
+  const fromName=HALAQA_SURAH_NAMES[fromId-1],toName=HALAQA_SURAH_NAMES[toId-1];
+  const mode=$(`halaqa${prefix}Mode`)?.value||'full';
+  if(mode==='full')return fromId===toId?`سورة ${fromName} كاملة`:`من سورة ${fromName} إلى سورة ${toName} كاملتين`;
+  const from=Number($(`halaqa${prefix}From`)?.value),to=Number($(`halaqa${prefix}To`)?.value);
+  const maxFrom=HALAQA_SURAH_COUNTS[fromId-1],maxTo=HALAQA_SURAH_COUNTS[toId-1];
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<1||from>maxFrom||to>maxTo)
+    throw new Error(`تحقق من أرقام الآيات؛ سورة ${fromName} عدد آياتها ${maxFrom} وسورة ${toName} عدد آياتها ${maxTo}.`);
+  if(fromId===toId&&to<from)throw new Error('آية النهاية يجب أن تكون بعد آية البداية.');
+  return fromId===toId?`سورة ${fromName}، من الآية ${from} إلى الآية ${to}`:`من سورة ${fromName} الآية ${from} إلى سورة ${toName} الآية ${to}`;
 }
 function halaqaParseRecitation(prefix,value){
-  const m=String(value||'').match(/^سورة (.+?) كاملة$/);if(m){const i=HALAQA_SURAH_NAMES.indexOf(m[1]);if(i>=0){$(`halaqa${prefix}Surah`).value=String(i+1);$(`halaqa${prefix}Mode`).value='full';halaqaToggleRange(prefix);return true;}}
-  const r=String(value||'').match(/^سورة (.+?)، من الآية (\d+) إلى الآية (\d+)$/);if(r){const i=HALAQA_SURAH_NAMES.indexOf(r[1]);if(i>=0){$(`halaqa${prefix}Surah`).value=String(i+1);$(`halaqa${prefix}Mode`).value='range';$(`halaqa${prefix}From`).value=r[2];$(`halaqa${prefix}To`).value=r[3];halaqaToggleRange(prefix);return true;}}
+  const text=String(value||'');
+  let m=text.match(/^سورة (.+?) كاملة$/);
+  if(m){const i=HALAQA_SURAH_NAMES.indexOf(m[1]);if(i>=0){$(`halaqa${prefix}SurahFrom`).value=String(i+1);$(`halaqa${prefix}SurahTo`).value=String(i+1);$(`halaqa${prefix}Mode`).value='full';halaqaToggleRange(prefix);return true;}}
+  m=text.match(/^سورة (.+?)، من الآية (\d+) إلى الآية (\d+)$/);
+  if(m){const i=HALAQA_SURAH_NAMES.indexOf(m[1]);if(i>=0){$(`halaqa${prefix}SurahFrom`).value=String(i+1);$(`halaqa${prefix}SurahTo`).value=String(i+1);$(`halaqa${prefix}Mode`).value='range';$(`halaqa${prefix}From`).value=m[2];$(`halaqa${prefix}To`).value=m[3];halaqaToggleRange(prefix);return true;}}
+  m=text.match(/^من سورة (.+?) إلى سورة (.+?) كاملتين$/);
+  if(m){const a=HALAQA_SURAH_NAMES.indexOf(m[1]),b=HALAQA_SURAH_NAMES.indexOf(m[2]);if(a>=0&&b>=a){$(`halaqa${prefix}SurahFrom`).value=String(a+1);$(`halaqa${prefix}SurahTo`).value=String(b+1);$(`halaqa${prefix}Mode`).value='full';halaqaToggleRange(prefix);return true;}}
+  m=text.match(/^من سورة (.+?) الآية (\d+) إلى سورة (.+?) الآية (\d+)$/);
+  if(m){const a=HALAQA_SURAH_NAMES.indexOf(m[1]),b=HALAQA_SURAH_NAMES.indexOf(m[3]);if(a>=0&&b>=a){$(`halaqa${prefix}SurahFrom`).value=String(a+1);$(`halaqa${prefix}SurahTo`).value=String(b+1);$(`halaqa${prefix}Mode`).value='range';$(`halaqa${prefix}From`).value=m[2];$(`halaqa${prefix}To`).value=m[4];halaqaToggleRange(prefix);return true;}}
   return false;
 }
 function halaqaResetAssignmentForm(){
   halaqaLegacyMemText=''; halaqaLegacyRevText='';
-  ['Mem','Rev'].forEach(p=>{[`halaqa${p}Surah`,`halaqa${p}From`,`halaqa${p}To`].forEach(id=>{if($(id))$(id).value='';});if($(`halaqa${p}Mode`))$(`halaqa${p}Mode`).value='full';halaqaToggleRange(p);});
+  ['Mem','Rev'].forEach(p=>{[`halaqa${p}SurahFrom`,`halaqa${p}SurahTo`,`halaqa${p}From`,`halaqa${p}To`].forEach(id=>{if($(id))$(id).value='';});if($(`halaqa${p}Mode`))$(`halaqa${p}Mode`).value='full';halaqaToggleRange(p);});
   ['halaqaMemRating','halaqaRevRating'].forEach(id=>{if($(id))$(id).value='';});
   ['halaqaMemErrors','halaqaRevErrors'].forEach(id=>{if($(id))$(id).value='0';});
   ['halaqaMemTeacherNote','halaqaRevTeacherNote','halaqaNote'].forEach(id=>{if($(id))$(id).value='';});
