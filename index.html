@@ -162,6 +162,7 @@ header{position:relative;padding-top:76px!important}
 .uns-feature-card{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
 .uns-feature-card h3{color:var(--g);margin-bottom:5px}
 .uns-status{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.uns-disclaimer{padding:7px 10px!important;margin:8px 0 10px!important;font-size:11px!important;line-height:1.5!important;border-right:3px solid #b58b36;border-radius:8px!important;background:#f6efdd;color:#6e5526}
 @media(max-width:420px){.uns-compose button{min-width:64px;padding:10px}.uns-message{max-width:94%}}
 
 </style></head>
@@ -625,9 +626,7 @@ header{position:relative;padding-top:76px!important}
 أنا أُنْس، رفيقك في رحلتك إلى الله.
 اسألني عن القرآن الكريم أو السنة النبوية أو العبادات أو المسائل الشرعية، وسأحرص على بيان المعلومة بدليلها ومصدرها عند توفره.</div>
     </div>
-    <div class="notice" role="note" style="line-height:1.9;border-right:4px solid #b58b36;margin:10px 0 12px">
-      <strong>تنبيه شرعي مهم:</strong> أُنْس أداة مساعدة للتثقيف والتعلّم والتذكير، وليس جهة إفتاء، ولا تُعد إجاباته فتوى شرعية أو بديلاً عن سؤال أهل العلم. في الأحكام التي يترتب عليها عمل أو في المسائل الخاصة والنوازل، ارجع إلى عالم موثوق أو جهة إفتاء معتمدة، وتحقق من الأدلة والمصادر.
-    </div>
+    <div class="notice uns-disclaimer" role="note">تنبيه: أُنْس مساعد للتوعية والتعلّم الشرعي، وليس جهة إفتاء.</div>
     <div class="uns-suggestions" aria-label="أسئلة دينية مقترحة">
       <button type="button" onclick="unsUseSuggestion('كم ركعة في صلاة الفجر فرضاً؟ أجب عن عدد ركعات الفرض فقط، دون ذكر السنة أو معلومات إضافية.')">سؤال مباشر في الصلاة</button>
       <button type="button" onclick="unsUseSuggestion('اذكر حديثاً صحيحاً في فضل أذكار الصباح، مع نص الحديث وراويه ومصدره ودرجة صحته، ولا تنقل حديثاً إن لم تتحقق منه.')">تحقق من حديث</button>
@@ -760,11 +759,27 @@ function unsAppendMessage(text,role){
     const flushParagraph=()=>{if(!paragraph.length)return;const p=document.createElement("p");p.textContent=paragraph.join(" ").trim();if(p.textContent)bubble.appendChild(p);paragraph=[];};
     const flushList=()=>{if(!list)return;const el=document.createElement(list.type);list.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;el.appendChild(li);});bubble.appendChild(el);list=null;};
     const flushCode=()=>{const pre=document.createElement("pre");pre.textContent=codeLines.join("\n");bubble.appendChild(pre);codeLines=[];};
-    for(const rawLine of lines){
+    for(let lineIndex=0;lineIndex<lines.length;lineIndex++){
+      const rawLine=lines[lineIndex];
       const line=rawLine.trim();
       if(/^```/.test(line)){flushParagraph();flushList();if(codeMode)flushCode();codeMode=!codeMode;continue;}
       if(codeMode){codeLines.push(rawLine);continue;}
       if(!line){flushParagraph();flushList();continue;}
+      // Convert Markdown pipe tables into a readable HTML table instead of exposing pipes/dashes.
+      if(line.includes("|") && lines[lineIndex+1]?.trim().match(/^\|?\s*:?-{3,}/)){
+        flushParagraph();flushList();
+        const tableLines=[];let j=lineIndex;
+        while(j<lines.length && lines[j].trim().includes("|")){tableLines.push(lines[j].trim());j++;}
+        const cells=(value)=>value.replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
+        const rows=tableLines.filter((r,idx)=>!(idx===1 && /^\|?\s*:?-{3,}/.test(r))).map(cells);
+        if(rows.length){
+          const table=document.createElement("table");table.style.cssText="width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;";
+          rows.forEach((row,ri)=>{const tr=document.createElement("tr");row.forEach(value=>{const cell=document.createElement(ri===0?"th":"td");cell.textContent=value.replace(/\*\*/g,"");cell.style.cssText="border:1px solid #d9dfcf;padding:7px;text-align:right;vertical-align:top;";if(ri===0)cell.style.background="#e1e9df";tr.appendChild(cell);});table.appendChild(tr);});
+          bubble.appendChild(table);
+        }
+        lineIndex=j-1;
+        continue;
+      }
       const heading=line.match(/^#{1,4}\s*(.+)$/);
       if(heading){flushParagraph();flushList();const h=document.createElement("h3");h.textContent=heading[1].replace(/\*\*/g,"");bubble.appendChild(h);continue;}
       const numbered=line.match(/^(?:\d+[.)]|[٠-٩]+[.)])\s+(.+)$/);
