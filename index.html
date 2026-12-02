@@ -595,6 +595,7 @@ header{position:relative;padding-top:76px!important}
 <button type="button" data-view="worship"><span class="tabicon">📖</span>العبادات</button>
 <button type="button" data-view="stats"><span class="tabicon">🏆</span>إنجازاتي</button>
 <button type="button" data-view="quiz"><span class="tabicon">؟</span>السؤال</button>
+<button type="button" onclick="anasOpen()" aria-label="فتح أُنس"><span class="tabicon">✨</span>أُنس</button>
 <button type="button" data-view="account"><span class="tabicon">♙</span>الحساب</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2675,7 +2676,6 @@ async function halaqaEditAssignment(studentId,date){
 </script>
 <!-- أُنس: المساعد الذكي -->
 <style>
-#anasLauncher{position:fixed;right:16px;bottom:105px;z-index:12000;border:0;border-radius:999px;padding:12px 17px;background:#0d5b48;color:#fff;box-shadow:0 5px 20px #173b2b35;font-weight:800;font-size:14px}
 #anasWidget{position:fixed;inset:0;z-index:40000;background:#10251e88;display:none;align-items:flex-end;justify-content:center;padding:12px}
 #anasWidget.open{display:flex}
 .anas-panel{width:min(560px,100%);height:min( min(720px,88dvh),720px);background:#fffdf7;border:1px solid #e8e0cf;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #0004}
@@ -2692,7 +2692,6 @@ async function halaqaEditAssignment(studentId,date){
 #anasStatus{padding:0 13px 8px;background:#fffdf7;color:#718078;font-size:12px;min-height:18px}
 @media(max-width:480px){#anasWidget{padding:0}.anas-panel{height:88dvh;border-radius:22px 22px 0 0}.anas-msg{max-width:92%}}
 </style>
-<button id="anasLauncher" type="button" onclick="anasOpen()">✨ أُنس</button>
 <div id="anasWidget" role="dialog" aria-modal="true" aria-label="أُنس المساعد الذكي" onclick="if(event.target===this)anasClose()">
  <div class="anas-panel">
   <div class="anas-head"><div><strong>✨ أُنس</strong><small>رفيقك في حاسب نفسك</small></div><button type="button" onclick="anasClose()">إغلاق ✕</button></div>
