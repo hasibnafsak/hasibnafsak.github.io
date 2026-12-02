@@ -613,29 +613,32 @@ header{position:relative;padding-top:76px!important}
   <div class="uns-header">
     <div style="font-size:30px;margin-bottom:5px" aria-hidden="true">🤍</div>
     <h2>أُنْس</h2>
-    <p>مساعدك الذكي في المعرفة والتعلّم والتقنية والكتابة والحياة اليومية، ورفيقك في رحلتك إلى الله.</p>
+    <p>مساعدك الديني للقرآن الكريم والسنة النبوية والعبادات والمعرفة الشرعية، ورفيقك في رحلتك إلى الله.</p>
   </div>
   <div class="panel">
     <div class="row between" style="align-items:center">
       <h2 style="margin:0">مساحة الحديث</h2>
-      <span class="pill">مساعدك الذكي الشامل</span>
+      <span class="pill">رفيقك للمعرفة الشرعية</span>
     </div>
     <div id="unsChat" class="uns-chat" aria-live="polite">
       <div class="uns-message assistant">السلام عليكم ورحمة الله وبركاته 🌿
-أنا أُنْس، رفيقك في رحلتك.
-كيف حالك اليوم؟ تقدر تحكي لي عن يومك، أو نراجع عباداتك وأهدافك بهدوء، بدون لوم أو ضغط.</div>
+أنا أُنْس، رفيقك في رحلتك إلى الله.
+اسألني عن القرآن الكريم أو السنة النبوية أو العبادات أو المسائل الشرعية، وسأحرص على بيان المعلومة بدليلها ومصدرها عند توفره.</div>
     </div>
-    <div class="uns-suggestions" aria-label="أسئلة مقترحة لتجربة أُنْس">
-      <button type="button" onclick="unsUseSuggestion('حلّل هذه المسألة خطوة بخطوة، واذكر كيف تتحقق من صحة النتيجة: إذا كان مجموع عددين 48 والفرق بينهما 12، فما العددان؟')">اختبر التحليل</button>
-      <button type="button" onclick="unsUseSuggestion('اكتب لي خطة عملية لتعلّم أساسيات البرمجة خلال 30 يوماً، بوقت ساعة يومياً، مع تمارين وطرق لقياس التقدم.')">اختبر التخطيط</button>
-      <button type="button" onclick="unsUseSuggestion('راجع هذا الاستدلال: كل الطيور تطير، والبطريق طائر، إذن البطريق يطير. حدّد الخطأ المنطقي واشرحه بمثال.')">اختبر المنطق</button>
-      <button type="button" onclick="unsUseSuggestion('أريد جواباً شرعياً عن مسألة خلافية: كيف تتحقق من الحكم، وتفرّق بين الدليل والقول الفقهي، وماذا تفعل إذا لم تتأكد؟')">اختبر الدقة</button>
+    <div class="notice" role="note" style="line-height:1.9;border-right:4px solid #b58b36;margin:10px 0 12px">
+      <strong>تنبيه شرعي مهم:</strong> أُنْس أداة مساعدة للتثقيف والتعلّم والتذكير، وليس جهة إفتاء، ولا تُعد إجاباته فتوى شرعية أو بديلاً عن سؤال أهل العلم. في الأحكام التي يترتب عليها عمل أو في المسائل الخاصة والنوازل، ارجع إلى عالم موثوق أو جهة إفتاء معتمدة، وتحقق من الأدلة والمصادر.
+    </div>
+    <div class="uns-suggestions" aria-label="أسئلة دينية مقترحة">
+      <button type="button" onclick="unsUseSuggestion('كم ركعة في صلاة الفجر فرضاً؟ أجب عن عدد ركعات الفرض فقط، دون ذكر السنة أو معلومات إضافية.')">سؤال مباشر في الصلاة</button>
+      <button type="button" onclick="unsUseSuggestion('اذكر حديثاً صحيحاً في فضل أذكار الصباح، مع نص الحديث وراويه ومصدره ودرجة صحته، ولا تنقل حديثاً إن لم تتحقق منه.')">تحقق من حديث</button>
+      <button type="button" onclick="unsUseSuggestion('اشرح معنى آية: اذكر اسم السورة ورقم الآية، ثم انقل نصها بدقة، وقدّم معنى مختصراً مع ذكر مصدر التفسير، ولا تنسب قولاً لمفسر دون تحقق.')">فهم آية وتفسيرها</button>
+      <button type="button" onclick="unsUseSuggestion('ما الفرق بين الحكم المتفق عليه والمسألة التي فيها خلاف فقهي؟ وضّح كيف تعرض الخلاف بأمانة، ومتى ينبغي الرجوع إلى أهل العلم.')">مسألة فقهية وخلافها</button>
     </div>
     <div class="uns-compose">
-      <textarea id="unsInput" rows="2" maxlength="2000" placeholder="اكتب لأُنْس ما تحب..." aria-label="رسالتك إلى أُنْس" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();unsSendMessage()}"></textarea>
+      <textarea id="unsInput" rows="2" maxlength="2000" placeholder="اسأل أُنْس عن القرآن والسنة والعبادات..." aria-label="رسالتك إلى أُنْس" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();unsSendMessage()}"></textarea>
       <button type="button" id="unsSendBtn" onclick="unsSendMessage()">إرسال</button>
     </div>
-    <p id="unsStatus" class="uns-status" role="status">اسأل أُنْس في أي موضوع؛ اكتب سؤالك أو جرّب أحد الاختبارات المقترحة.</p>
+    <p id="unsStatus" class="uns-status" role="status">اسأل أُنْس عن القرآن الكريم أو السنة النبوية أو العبادات والمسائل الشرعية.</p>
   </div>
   <div class="uns-feature-card">
     <h3>إنجازاتك مع أُنْس 🌟</h3>
