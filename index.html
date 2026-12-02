@@ -132,48 +132,6 @@ header{position:relative;padding-top:76px!important}
 .reminder-card h2{margin-bottom:8px}
 .reminder-card .row{margin-top:12px}
 
-
-/* أُنْس — واجهة الرفيق */
-.uns-home-card{background:linear-gradient(135deg,#f8f5e9,#e9f0e7);border:1px solid #d9dfcf;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #233c2c0a}
-.uns-home-card h2{margin:0 0 5px;color:#315541}
-.uns-home-card p{margin:0 0 12px;color:#627366;font-size:13px;line-height:1.8}
-.uns-open-btn{width:100%;background:linear-gradient(120deg,#315c48,#16745c);padding:13px}
-.uns-header{background:linear-gradient(135deg,#0a493b,#1b7158);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
-.uns-header h2{color:#f5e8c6;margin:0 0 5px;font-size:22px}
-.uns-header p{color:#e8f0e8;margin:0;line-height:1.8;font-size:13px}
-.uns-chat{height:min(48vh,440px);min-height:260px;overflow:auto;background:#fbfaf5;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.uns-message{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.85;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.uns-message.assistant{align-self:flex-start;background:#edf2e9;color:#294b39;border-bottom-right-radius:5px}
-.uns-message.assistant{max-width:96%;line-height:1.95}
-.uns-message.assistant p{margin:0 0 8px}
-.uns-message.assistant p:last-child{margin-bottom:0}
-.uns-message.assistant h3{font-size:15px;color:#174f3d;margin:10px 0 5px}
-.uns-message.assistant ul,.uns-message.assistant ol{margin:5px 0 9px;padding-right:22px}
-.uns-message.assistant li{margin:3px 0}
-.uns-message.assistant pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#173b30;color:#f6f4e9;padding:10px;border-radius:10px}
-.uns-message.assistant code{direction:ltr;unicode-bidi:plaintext;background:#e1e9df;padding:1px 4px;border-radius:5px}
-
-.uns-message.user{align-self:flex-end;background:#0d5b48;color:#fff;border-bottom-left-radius:5px}
-.uns-compose{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
-.uns-compose textarea{flex:1;min-height:48px;max-height:120px;resize:vertical;margin:0}
-.uns-compose button{min-width:76px;min-height:48px}
-.uns-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.uns-suggestions button{font-size:12px;padding:8px 10px;background:#edf2e9;color:#315541;border:1px solid #d8e4d8}
-.uns-feature-card{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
-.uns-feature-card h3{color:var(--g);margin-bottom:5px}
-.uns-status{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
-.uns-disclaimer{padding:7px 10px!important;margin:8px 0 10px!important;font-size:11px!important;line-height:1.5!important;border-right:3px solid #b58b36;border-radius:8px!important;background:#f6efdd;color:#6e5526}
-@media(max-width:420px){.uns-compose button{min-width:64px;padding:10px}.uns-message{max-width:94%}}
-
-/* تحسين واجهة التسميع والتقييم الموحّدة */
-.halaqa-recitation-card{background:#f8f7f1;border:1px solid #e8e1d2;border-radius:16px;padding:14px;margin:14px 0}
-.halaqa-recitation-card h3{margin:0 0 10px;color:#17624f}
-.halaqa-range,.halaqa-eval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.halaqa-evaluation-inline{background:#fff;border:1px solid #e8e1d2;border-radius:12px;padding:12px;margin-top:12px}
-.halaqa-evaluation-inline>strong{display:block;color:#17624f;margin-bottom:8px}
-.halaqa-recitation-card label{display:block;margin-top:8px}
-@media(max-width:420px){.halaqa-range,.halaqa-eval-grid{gap:7px}}
-
 </style></head>
 <body>
 
@@ -364,7 +322,8 @@ header{position:relative;padding-top:76px!important}
     <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0">
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('attendance')">🗓️<strong>التحضير</strong><small>حضور وغياب وتأخر</small></button>
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('students')">👥<strong>إدارة الطلاب</strong><small>إضافة وتعديل وحذف</small></button>
-      <button type="button" class="worship-card" onclick="halaqaOpenAdmin('assignment')">📖<strong>التسميع والتقييم</strong><small>تحديد السور والآيات وتقييمها في مكان واحد</small></button>
+      <button type="button" class="worship-card" onclick="halaqaOpenAdmin('assignment')">📖<strong>تسجيل التسميع</strong><small>حفظ ومراجعة حسب التاريخ</small></button>
+      <button type="button" class="worship-card" onclick="halaqaOpenAdmin('evaluation')">⭐<strong>تقييم التسميع</strong><small>تقييم الحفظ والمراجعة</small></button>
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('history')">🔎<strong>سجل التسميع</strong><small>بحث بالتاريخ والطالب وتعديل</small></button>
       <button type="button" class="worship-card" onclick="halaqaOpenAdmin('reports')">📊<strong>التقارير</strong><small>ملخص الحلقة</small></button>
     </div>
@@ -375,28 +334,8 @@ header{position:relative;padding-top:76px!important}
       <details><summary>تعديل اسم طالب أو رقمه السري أو حذفه</summary><label for="halaqaManageStudent">الطالب</label><select id="halaqaManageStudent"><option value="">اختر الطالب</option></select><label for="halaqaEditStudentName">الاسم الجديد (اختياري)</label><input id="halaqaEditStudentName"><label for="halaqaEditStudentPin">الرقم السري الجديد (اختياري)</label><input id="halaqaEditStudentPin" type="password" inputmode="numeric"><button onclick="halaqaAdminUpdateStudent()">حفظ التعديل</button><button class="secondary" onclick="halaqaAdminDeleteStudent()">حذف الطالب</button><p id="halaqaStudentManageStatus" class="muted"></p></details>
       <div id="halaqaAdminList"></div><button class="secondary" onclick="halaqaLoadDashboard()">تحديث الطلاب</button>
     </div>
-    <div class="tile halaqa-admin-section" id="halaqaSectionAssignment" style="display:none;margin-bottom:12px">
-      <h3>تسجيل التسميع والتقييم</h3>
-      <label for="halaqaAssignmentStudent">الطالب</label><select id="halaqaAssignmentStudent"><option value="">اختر الطالب</option></select>
-      <label for="halaqaAssignmentDate">تاريخ التسميع</label><input id="halaqaAssignmentDate" type="date">
-      <div class="halaqa-recitation-card">
-        <h3>📖 الحفظ الجديد</h3>
-        <div class="halaqa-range"><div><label for="halaqaMemSurahFrom">من سورة</label><select id="halaqaMemSurahFrom"><option value="">اختر السورة</option></select></div><div><label for="halaqaMemSurahTo">إلى سورة</label><select id="halaqaMemSurahTo"><option value="">اختر السورة</option></select></div></div>
-        <label for="halaqaMemMode">نطاق التسميع</label><select id="halaqaMemMode" onchange="halaqaToggleRange('Mem')"><option value="full">السور كاملة</option><option value="range">تحديد الآيات من البداية إلى النهاية</option></select>
-        <div id="halaqaMemRange" class="halaqa-range" style="display:none"><div><label for="halaqaMemFrom">من آية في السورة الأولى</label><input id="halaqaMemFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaMemTo">إلى آية في السورة الأخيرة</label><input id="halaqaMemTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
-        <div class="halaqa-evaluation-inline"><strong>⭐ تقييم الحفظ</strong><div class="halaqa-eval-grid"><div><label for="halaqaMemRating">التقييم</label><select id="halaqaMemRating"><option value="">لم يقيّم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select></div><div><label for="halaqaMemErrors">عدد الأخطاء</label><input id="halaqaMemErrors" type="number" min="0" value="0" inputmode="numeric"></div></div><label for="halaqaMemTeacherNote">ملاحظة على الحفظ (اختياري)</label><textarea id="halaqaMemTeacherNote" rows="2"></textarea></div>
-      </div>
-      <div class="halaqa-recitation-card">
-        <h3>🔁 المراجعة</h3>
-        <div class="halaqa-range"><div><label for="halaqaRevSurahFrom">من سورة</label><select id="halaqaRevSurahFrom"><option value="">اختر السورة</option></select></div><div><label for="halaqaRevSurahTo">إلى سورة</label><select id="halaqaRevSurahTo"><option value="">اختر السورة</option></select></div></div>
-        <label for="halaqaRevMode">نطاق التسميع</label><select id="halaqaRevMode" onchange="halaqaToggleRange('Rev')"><option value="full">السور كاملة</option><option value="range">تحديد الآيات من البداية إلى النهاية</option></select>
-        <div id="halaqaRevRange" class="halaqa-range" style="display:none"><div><label for="halaqaRevFrom">من آية في السورة الأولى</label><input id="halaqaRevFrom" type="number" min="1" inputmode="numeric" placeholder="1"></div><div><label for="halaqaRevTo">إلى آية في السورة الأخيرة</label><input id="halaqaRevTo" type="number" min="1" inputmode="numeric" placeholder="5"></div></div>
-        <div class="halaqa-evaluation-inline"><strong>⭐ تقييم المراجعة</strong><div class="halaqa-eval-grid"><div><label for="halaqaRevRating">التقييم</label><select id="halaqaRevRating"><option value="">لم يقيّم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select></div><div><label for="halaqaRevErrors">عدد الأخطاء</label><input id="halaqaRevErrors" type="number" min="0" value="0" inputmode="numeric"></div></div><label for="halaqaRevTeacherNote">ملاحظة على المراجعة (اختياري)</label><textarea id="halaqaRevTeacherNote" rows="2"></textarea></div>
-      </div>
-      <label for="halaqaNote">ملاحظة عامة للطالب (اختياري)</label><textarea id="halaqaNote" rows="2"></textarea>
-      <label for="halaqaRecitationStatus">حالة التسميع</label><select id="halaqaRecitationStatus"><option value="completed">تم التسميع</option><option value="missed">لم يسمّع</option><option value="scheduled">مجدول</option></select>
-      <button type="button" onclick="halaqaSaveAssignment()">حفظ التسميع والتقييم</button><p id="halaqaAssignmentStatus" class="muted" role="status"></p>
-    </div>
+    <div class="tile halaqa-admin-section" id="halaqaSectionAssignment" style="display:none;margin-bottom:12px"><h3>تسجيل أو تعديل التسميع</h3><label for="halaqaAssignmentStudent">الطالب</label><select id="halaqaAssignmentStudent"><option value="">اختر الطالب</option></select><label for="halaqaAssignmentDate">تاريخ التسميع</label><input id="halaqaAssignmentDate" type="date"><h4 style="margin:12px 0 6px">الحفظ الجديد</h4><div class="grid"><div><label>من سورة</label><select id="halaqaMemFromSurah"></select></div><div><label>إلى سورة</label><select id="halaqaMemToSurah"></select></div><div><label>من آية (اختياري)</label><input id="halaqaMemFromAyah" type="number" min="1" placeholder="بداية الآيات"></div><div><label>إلى آية (اختياري)</label><input id="halaqaMemToAyah" type="number" min="1" placeholder="نهاية الآيات"></div></div><p id="halaqaMemPreview" class="muted">اختر سورة البداية والنهاية، واترك أرقام الآيات فارغة للسور الكاملة.</p><hr><h4 style="margin:12px 0 6px">المراجعة</h4><div class="grid"><div><label>من سورة</label><select id="halaqaRevFromSurah"></select></div><div><label>إلى سورة</label><select id="halaqaRevToSurah"></select></div><div><label>من آية (اختياري)</label><input id="halaqaRevFromAyah" type="number" min="1" placeholder="بداية الآيات"></div><div><label>إلى آية (اختياري)</label><input id="halaqaRevToAyah" type="number" min="1" placeholder="نهاية الآيات"></div></div><p id="halaqaRevPreview" class="muted">اختر سورة البداية والنهاية، واترك أرقام الآيات فارغة للسور الكاملة.</p><label for="halaqaMemorization">تفاصيل إضافية للحفظ (اختياري)</label><textarea id="halaqaMemorization" rows="2" placeholder="ملاحظة أو توضيح إضافي"></textarea><label for="halaqaRevision">تفاصيل إضافية للمراجعة (اختياري)</label><textarea id="halaqaRevision" rows="2" placeholder="ملاحظة أو توضيح إضافي"></textarea><label for="halaqaNote">ملاحظة عامة للطالب (اختياري)</label><textarea id="halaqaNote" rows="2"></textarea><button onclick="halaqaSaveAssignment()">حفظ التسميع</button><p id="halaqaAssignmentStatus" class="muted"></p></div>
+    <div class="tile halaqa-admin-section" id="halaqaSectionEvaluation" style="display:none;margin-bottom:12px"><h3>تقييم الحفظ والمراجعة</h3><label for="halaqaEvalStudent">الطالب</label><select id="halaqaEvalStudent"><option value="">اختر الطالب</option></select><label for="halaqaEvalDate">تاريخ التسميع</label><input id="halaqaEvalDate" type="date"><strong>تقييم الحفظ</strong><select id="halaqaMemRating"><option value="">اختر التقييم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select><label for="halaqaMemErrors">أخطاء الحفظ</label><input id="halaqaMemErrors" type="number" min="0" value="0"><label for="halaqaMemTeacherNote">ملاحظة المعلم على الحفظ</label><textarea id="halaqaMemTeacherNote" rows="2"></textarea><strong>تقييم المراجعة</strong><select id="halaqaRevRating"><option value="">اختر التقييم</option><option>ممتاز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option></select><label for="halaqaRevErrors">أخطاء المراجعة</label><input id="halaqaRevErrors" type="number" min="0" value="0"><label for="halaqaRevTeacherNote">ملاحظة المعلم على المراجعة</label><textarea id="halaqaRevTeacherNote" rows="2"></textarea><label for="halaqaRecitationStatus">حالة التسميع</label><select id="halaqaRecitationStatus"><option value="completed">تم التسميع</option><option value="missed">لم يسمّع</option><option value="scheduled">مجدول</option></select><button onclick="halaqaSaveEvaluation()">حفظ التقييم</button><p id="halaqaEvalStatus" class="muted"></p></div>
     <div class="tile halaqa-admin-section" id="halaqaSectionAttendance" style="display:none;margin-bottom:12px"><h3>التحضير والحضور والغياب</h3><label for="halaqaAttendanceStudent">الطالب</label><select id="halaqaAttendanceStudent"><option value="">اختر الطالب</option></select><label for="halaqaAttendanceDate">التاريخ</label><input id="halaqaAttendanceDate" type="date"><label for="halaqaAttendanceStatus">الحالة</label><select id="halaqaAttendanceStatus"><option>حاضر</option><option>غائب</option><option>متأخر</option><option>بعذر</option></select><label for="halaqaAttendanceNote">ملاحظة (اختياري)</label><input id="halaqaAttendanceNote" maxlength="300"><button onclick="halaqaSaveAttendance()">حفظ التحضير</button><p id="halaqaAttendanceMsg" class="muted"></p></div>
     <div class="tile halaqa-admin-section" id="halaqaSectionHistory" style="display:none;margin-bottom:12px"><h3>البحث في سجل التسميع حسب التاريخ</h3><label for="halaqaDayDate">التاريخ</label><input id="halaqaDayDate" type="date"><button class="secondary" onclick="halaqaLoadDayRegister()">عرض سجل التاريخ</button><div id="halaqaDayRegister" style="margin-top:10px"></div></div>
     <div class="tile halaqa-admin-section" id="halaqaSectionReports" style="display:none;margin-bottom:12px"><h3>ملخص الحلقة</h3><p>اختر التاريخ من سجل التسميع لعرض أسماء الطلاب والحفظ والمراجعة والتقييم والحضور في ذلك اليوم.</p><button class="secondary" onclick="halaqaOpenAdmin('history')">فتح سجل التسميع</button></div>
@@ -634,48 +573,6 @@ header{position:relative;padding-top:76px!important}
   <div class="panel"><h3>11. التواصل والدعم</h3><p style="line-height:2">للتواصل مع المبدع أبو سعد أو إرسال اقتراح، ارجع إلى قسم الحساب واستخدم زر واتساب أو نموذج التعليقات والاقتراحات.</p><a href="https://whatsapp.com/channel/0029VbEIFVB5q08mEOf9a00G" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border-radius:12px;background:#16865b;color:white;text-decoration:none;font-weight:800">تابع قناة حاسب نفسك على واتساب</a></div>
   <div class="panel"><p class="muted" style="line-height:1.9">نسأل الله أن يجعل هذا العمل نافعًا، وأن يعيننا وإياكم على ذكره وشكره وحسن عبادته 🤍</p><button type="button" class="gold" onclick="go('account')" style="width:100%">العودة إلى الحساب</button></div>
 </section>
-
-<section id="uns" class="view">
-  <div class="row" style="margin-bottom:10px">
-    <button type="button" class="secondary" onclick="go('home')">← العودة للرئيسية</button>
-  </div>
-  <div class="uns-header">
-    <div style="font-size:30px;margin-bottom:5px" aria-hidden="true">🤍</div>
-    <h2>أُنْس</h2>
-    <p>مساعدك الديني للقرآن الكريم والسنة النبوية والعبادات والمعرفة الشرعية، ورفيقك في رحلتك إلى الله.</p>
-  </div>
-  <div class="panel">
-    <div class="row between" style="align-items:center">
-      <h2 style="margin:0">مساحة الحديث</h2>
-      <span class="pill">رفيقك للمعرفة الشرعية</span>
-    </div>
-    <div id="unsChat" class="uns-chat" aria-live="polite">
-      <div class="uns-message assistant">السلام عليكم ورحمة الله وبركاته 🌿
-أنا أُنْس، رفيقك في رحلتك إلى الله.
-اسألني عن القرآن الكريم أو السنة النبوية أو العبادات أو المسائل الشرعية، وسأحرص على بيان المعلومة بدليلها ومصدرها عند توفره.</div>
-    </div>
-    <div class="notice uns-disclaimer" role="note">تنبيه: أُنْس مساعد للتوعية والتعلّم الشرعي، وليس جهة إفتاء.</div>
-    <div class="uns-suggestions" aria-label="أسئلة دينية مقترحة">
-      <button type="button" onclick="unsUseSuggestion('كم ركعة في صلاة الفجر فرضاً؟ أجب عن عدد ركعات الفرض فقط، دون ذكر السنة أو معلومات إضافية.')">سؤال مباشر في الصلاة</button>
-      <button type="button" onclick="unsUseSuggestion('اذكر حديثاً صحيحاً في فضل أذكار الصباح، مع نص الحديث وراويه ومصدره ودرجة صحته، ولا تنقل حديثاً إن لم تتحقق منه.')">تحقق من حديث</button>
-      <button type="button" onclick="unsUseSuggestion('اشرح معنى آية: اذكر اسم السورة ورقم الآية، ثم انقل نصها بدقة، وقدّم معنى مختصراً مع ذكر مصدر التفسير، ولا تنسب قولاً لمفسر دون تحقق.')">فهم آية وتفسيرها</button>
-      <button type="button" onclick="unsUseSuggestion('ما الفرق بين الحكم المتفق عليه والمسألة التي فيها خلاف فقهي؟ وضّح كيف تعرض الخلاف بأمانة، ومتى ينبغي الرجوع إلى أهل العلم.')">مسألة فقهية وخلافها</button>
-    </div>
-    <div class="uns-compose">
-      <textarea id="unsInput" rows="2" maxlength="2000" placeholder="اسأل أُنْس عن القرآن والسنة والعبادات..." aria-label="رسالتك إلى أُنْس" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();unsSendMessage()}"></textarea>
-      <button type="button" id="unsSendBtn" onclick="unsSendMessage()">إرسال</button>
-    </div>
-    <p id="unsStatus" class="uns-status" role="status">اسأل أُنْس عن القرآن الكريم أو السنة النبوية أو العبادات والمسائل الشرعية.</p>
-  </div>
-  <div class="uns-feature-card">
-    <h3>إنجازاتك مع أُنْس 🌟</h3>
-    <p class="muted" style="margin:0;line-height:1.8">شارات تشجيعية تظهر مع تقدمك، دون تكرار صفحة الإحصائيات الموجودة في الموقع.</p>
-    <div id="unsBadges" class="row" style="margin-top:10px">
-      <span class="pill">🌱 بداية خير</span><span class="pill">🤍 خطوة طيبة</span>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <div id="avatarCropModal" class="crop-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
@@ -696,7 +593,6 @@ header{position:relative;padding-top:76px!important}
 <button type="button" class="active" data-view="home"><span class="tabicon">⌂</span>الرئيسية</button>
 <button type="button" data-view="prayers"><span class="tabicon">☾</span>الصلاة</button>
 <button type="button" data-view="worship"><span class="tabicon">📖</span>العبادات</button>
-<button type="button" data-view="uns"><span class="tabicon">🤍</span>أُنْس</button>
 <button type="button" data-view="stats"><span class="tabicon">🏆</span>إنجازاتي</button>
 <button type="button" data-view="quiz"><span class="tabicon">؟</span>السؤال</button>
 <button type="button" data-view="account"><span class="tabicon">♙</span>الحساب</button>
@@ -754,105 +650,6 @@ let pendingAccountReturnView='';
 let pendingAccountAction='';
 let lastCreatedFriendCode='';
 function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
-
-// أُنْس: محادثة مرتبطة بدالة Supabase آمنة؛ لا يوضع مفتاح OpenAI في المتصفح.
-let unsConversation = [];
-function unsUseSuggestion(value){const input=$("unsInput");if(input){input.value=value;input.focus();}}
-function unsAppendMessage(text,role){
-  const chat=$("unsChat");if(!chat)return;
-  const bubble=document.createElement("div");
-  bubble.className="uns-message "+(role==="user"?"user":"assistant");
-  if(role==="user"){
-    bubble.textContent=text;
-  }else{
-    // Normalize common raw HTML/Markdown artifacts returned by language models.
-    let source=String(text??"")
-      .replace(/\r\n?/g,"\n")
-      .replace(/&nbsp;/gi," ")
-      .replace(/&amp;/gi,"&")
-      .replace(/&lt;/gi,"<")
-      .replace(/&gt;/gi,">")
-      .replace(/&quot;/gi,'"')
-      .replace(/&#39;/gi,"'")
-      .replace(/<br\s*\/?\s*>/gi,"\n")
-      .replace(/<\/(?:p|div|section|h[1-6]|li)\s*>/gi,"\n")
-      .replace(/<(?:p|div|section|h[1-6])(?:\s[^>]*)?>/gi,"")
-      .replace(/<li(?:\s[^>]*)?>/gi,"- ")
-      .replace(/<\/?(?:ul|ol)(?:\s[^>]*)?>/gi,"\n")
-      .replace(/<[^>]*>/g,"")
-      .replace(/\n[ \t]*\n[ \t]*\n+/g,"\n\n")
-      .trim();
-    const lines=source.split("\n");
-    let paragraph=[];let list=null;let codeMode=false;let codeLines=[];
-    const flushParagraph=()=>{if(!paragraph.length)return;const p=document.createElement("p");p.textContent=paragraph.join(" ").trim();if(p.textContent)bubble.appendChild(p);paragraph=[];};
-    const flushList=()=>{if(!list)return;const el=document.createElement(list.type);list.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;el.appendChild(li);});bubble.appendChild(el);list=null;};
-    const flushCode=()=>{const pre=document.createElement("pre");pre.textContent=codeLines.join("\n");bubble.appendChild(pre);codeLines=[];};
-    for(let lineIndex=0;lineIndex<lines.length;lineIndex++){
-      const rawLine=lines[lineIndex];
-      const line=rawLine.trim();
-      if(/^```/.test(line)){flushParagraph();flushList();if(codeMode)flushCode();codeMode=!codeMode;continue;}
-      if(codeMode){codeLines.push(rawLine);continue;}
-      if(!line){flushParagraph();flushList();continue;}
-      // Convert Markdown pipe tables into a readable HTML table instead of exposing pipes/dashes.
-      if(line.includes("|") && lines[lineIndex+1]?.trim().match(/^\|?\s*:?-{3,}/)){
-        flushParagraph();flushList();
-        const tableLines=[];let j=lineIndex;
-        while(j<lines.length && lines[j].trim().includes("|")){tableLines.push(lines[j].trim());j++;}
-        const cells=(value)=>value.replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
-        const rows=tableLines.filter((r,idx)=>!(idx===1 && /^\|?\s*:?-{3,}/.test(r))).map(cells);
-        if(rows.length){
-          const table=document.createElement("table");table.style.cssText="width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;";
-          rows.forEach((row,ri)=>{const tr=document.createElement("tr");row.forEach(value=>{const cell=document.createElement(ri===0?"th":"td");cell.textContent=value.replace(/\*\*/g,"");cell.style.cssText="border:1px solid #d9dfcf;padding:7px;text-align:right;vertical-align:top;";if(ri===0)cell.style.background="#e1e9df";tr.appendChild(cell);});table.appendChild(tr);});
-          bubble.appendChild(table);
-        }
-        lineIndex=j-1;
-        continue;
-      }
-      const heading=line.match(/^#{1,4}\s*(.+)$/);
-      if(heading){flushParagraph();flushList();const h=document.createElement("h3");h.textContent=heading[1].replace(/\*\*/g,"");bubble.appendChild(h);continue;}
-      const numbered=line.match(/^(?:\d+[.)]|[٠-٩]+[.)])\s+(.+)$/);
-      const bullet=line.match(/^[-*•]\s+(.+)$/);
-      if(numbered||bullet){flushParagraph();const type=numbered?"ol":"ul";if(list&&list.type!==type)flushList();if(!list)list={type,items:[]};list.items.push((numbered||bullet)[1].replace(/\*\*/g,""));continue;}
-      flushList();paragraph.push(line);
-    }
-    flushParagraph();flushList();if(codeMode&&codeLines.length)flushCode();
-    if(!bubble.childNodes.length)bubble.textContent=source;
-    // Keep emphasis markers readable if present; text remains safely escaped.
-    bubble.querySelectorAll("p,li,h3").forEach(el=>{el.textContent=el.textContent.replace(/\*\*(.*?)\*\*/g,"$1").replace(/(^|\s)#{1,6}\s/g,"$1");});
-  }
-  chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;
-}
-async function unsSendMessage(){
-  const input=$("unsInput"),status=$("unsStatus"),button=$("unsSendBtn");
-  if(!input||!input.value.trim()||button?.disabled)return;
-  const message=input.value.trim();
-  if(message.length>2000){if(status)status.textContent="الرسالة طويلة؛ اختصرها إلى 2000 حرف.";return;}
-  if(!sb){if(status)status.textContent="تعذر الاتصال بالخدمة الآن.";return;}
-  const user=await currentUser();
-  if(!user){if(status)status.textContent="سجّل الدخول من قسم «الحساب» أولًا، ثم ارجع إلى أُنْس.";return;}
-  input.value="";
-  unsAppendMessage(message,"user");
-  unsConversation.push({role:"user",content:message});
-  if(button)button.disabled=true;
-  if(status)status.textContent="أُنْس يقرأ رسالتك ويرتب لك الرد…";
-  try{
-    const {data,error}=await sb.functions.invoke("uns-chat-",{body:{messages:unsConversation.slice(-12)}});
-    if(error)throw error;
-    if(!data||typeof data.reply!=="string"||!data.reply.trim())throw new Error(data?.error||"لم يصل رد من أُنْس.");
-    unsConversation.push({role:"assistant",content:data.reply});
-    unsAppendMessage(data.reply,"assistant");
-    if(status)status.textContent="أنا معك، خذ راحتك 🤍";
-  }catch(error){
-    console.warn("Unas chat error:",error);
-    unsConversation.pop();
-    const detail=String(error?.message||"");
-    if(status)status.textContent=detail.includes("FunctionsHttpError")||detail.includes("404")
-      ?"خدمة أُنْس لم تُنشر بعد أو اسمها غير صحيح. تأكد من نشر uns-chat- في Supabase."
-      :"ما قدرت أوصل لأُنْس الآن. تأكد من اتصال الإنترنت وإعدادات الخدمة، ثم حاول مرة ثانية.";
-    input.value=message;
-  }finally{if(button)button.disabled=false;}
-}
-
 function requireAccountForFeature(feature,returnView=''){pendingAccountNotice='🔐 '+feature+'؛ سجّل الدخول أو أنشئ حسابًا للمتابعة.';pendingAccountReturnView=returnView;go('account');updateAccount();setTimeout(()=>{const area=$('loggedOutArea');if(area)area.scrollIntoView({behavior:'smooth',block:'center'});},120);return false;}
 // Direct click handlers for each navigation button (more reliable on iOS Safari).
 document.querySelectorAll('#tabs button[data-view]').forEach(b=>{
@@ -2593,61 +2390,6 @@ let halaqaDashboardCache = null;
 let halaqaStudentSession = null;
 let halaqaStudentCredentials = null;
 let halaqaInitialized = false;
-let halaqaLegacyMemText = '';
-let halaqaLegacyRevText = '';
-
-const HALAQA_SURAH_NAMES = [
-'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'
-];
-const HALAQA_SURAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
-function halaqaInitSurahSelects(){
-  ['halaqaMemSurahFrom','halaqaMemSurahTo','halaqaRevSurahFrom','halaqaRevSurahTo'].forEach(id=>{
-    const el=$(id); if(!el||el.options.length>1)return;
-    el.innerHTML='<option value="">اختر السورة</option>'+HALAQA_SURAH_NAMES.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
-  });
-}
-function halaqaToggleRange(prefix){
-  const mode=$(`halaqa${prefix}Mode`)?.value;
-  const box=$(`halaqa${prefix}Range`);
-  if(box)box.style.display=mode==='range'?'grid':'none';
-}
-function halaqaBuildRecitation(prefix){
-  const fromId=Number($(`halaqa${prefix}SurahFrom`)?.value||0);
-  const toId=Number($(`halaqa${prefix}SurahTo`)?.value||0);
-  if(!fromId&&!toId)return '';
-  if(!fromId||!toId)throw new Error('اختر سورة البداية وسورة النهاية.');
-  if(toId<fromId)throw new Error('سورة النهاية يجب أن تكون بعد سورة البداية أو نفسها.');
-  const fromName=HALAQA_SURAH_NAMES[fromId-1],toName=HALAQA_SURAH_NAMES[toId-1];
-  const mode=$(`halaqa${prefix}Mode`)?.value||'full';
-  if(mode==='full')return fromId===toId?`سورة ${fromName} كاملة`:`من سورة ${fromName} إلى سورة ${toName} كاملتين`;
-  const from=Number($(`halaqa${prefix}From`)?.value),to=Number($(`halaqa${prefix}To`)?.value);
-  const maxFrom=HALAQA_SURAH_COUNTS[fromId-1],maxTo=HALAQA_SURAH_COUNTS[toId-1];
-  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<1||from>maxFrom||to>maxTo)
-    throw new Error(`تحقق من أرقام الآيات؛ سورة ${fromName} عدد آياتها ${maxFrom} وسورة ${toName} عدد آياتها ${maxTo}.`);
-  if(fromId===toId&&to<from)throw new Error('آية النهاية يجب أن تكون بعد آية البداية.');
-  return fromId===toId?`سورة ${fromName}، من الآية ${from} إلى الآية ${to}`:`من سورة ${fromName} الآية ${from} إلى سورة ${toName} الآية ${to}`;
-}
-function halaqaParseRecitation(prefix,value){
-  const text=String(value||'');
-  let m=text.match(/^سورة (.+?) كاملة$/);
-  if(m){const i=HALAQA_SURAH_NAMES.indexOf(m[1]);if(i>=0){$(`halaqa${prefix}SurahFrom`).value=String(i+1);$(`halaqa${prefix}SurahTo`).value=String(i+1);$(`halaqa${prefix}Mode`).value='full';halaqaToggleRange(prefix);return true;}}
-  m=text.match(/^سورة (.+?)، من الآية (\d+) إلى الآية (\d+)$/);
-  if(m){const i=HALAQA_SURAH_NAMES.indexOf(m[1]);if(i>=0){$(`halaqa${prefix}SurahFrom`).value=String(i+1);$(`halaqa${prefix}SurahTo`).value=String(i+1);$(`halaqa${prefix}Mode`).value='range';$(`halaqa${prefix}From`).value=m[2];$(`halaqa${prefix}To`).value=m[3];halaqaToggleRange(prefix);return true;}}
-  m=text.match(/^من سورة (.+?) إلى سورة (.+?) كاملتين$/);
-  if(m){const a=HALAQA_SURAH_NAMES.indexOf(m[1]),b=HALAQA_SURAH_NAMES.indexOf(m[2]);if(a>=0&&b>=a){$(`halaqa${prefix}SurahFrom`).value=String(a+1);$(`halaqa${prefix}SurahTo`).value=String(b+1);$(`halaqa${prefix}Mode`).value='full';halaqaToggleRange(prefix);return true;}}
-  m=text.match(/^من سورة (.+?) الآية (\d+) إلى سورة (.+?) الآية (\d+)$/);
-  if(m){const a=HALAQA_SURAH_NAMES.indexOf(m[1]),b=HALAQA_SURAH_NAMES.indexOf(m[3]);if(a>=0&&b>=a){$(`halaqa${prefix}SurahFrom`).value=String(a+1);$(`halaqa${prefix}SurahTo`).value=String(b+1);$(`halaqa${prefix}Mode`).value='range';$(`halaqa${prefix}From`).value=m[2];$(`halaqa${prefix}To`).value=m[4];halaqaToggleRange(prefix);return true;}}
-  return false;
-}
-function halaqaResetAssignmentForm(){
-  halaqaLegacyMemText=''; halaqaLegacyRevText='';
-  ['Mem','Rev'].forEach(p=>{[`halaqa${p}SurahFrom`,`halaqa${p}SurahTo`,`halaqa${p}From`,`halaqa${p}To`].forEach(id=>{if($(id))$(id).value='';});if($(`halaqa${p}Mode`))$(`halaqa${p}Mode`).value='full';halaqaToggleRange(p);});
-  ['halaqaMemRating','halaqaRevRating'].forEach(id=>{if($(id))$(id).value='';});
-  ['halaqaMemErrors','halaqaRevErrors'].forEach(id=>{if($(id))$(id).value='0';});
-  ['halaqaMemTeacherNote','halaqaRevTeacherNote','halaqaNote'].forEach(id=>{if($(id))$(id).value='';});
-  if($('halaqaRecitationStatus'))$('halaqaRecitationStatus').value='completed';
-}
-
 
 function halaqaEscape(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2666,9 +2408,45 @@ async function halaqaIsAdmin() {
   try { const user = await currentUser(); return !!user && user.id === SUPPORT_ADMIN_ID; }
   catch (_) { return false; }
 }
+// أسماء السور وعدد آياتها لضبط النطاق ومنع اختيار آية غير موجودة.
+const HALAQA_SURAH_NAMES = [
+'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+const HALAQA_AYAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+function halaqaFillSurahSelectors(){
+  ['Mem','Rev'].forEach(prefix=>{
+    const from=document.getElementById('halaqa'+prefix+'FromSurah'),to=document.getElementById('halaqa'+prefix+'ToSurah');
+    if(!from||!to||from.options.length)return;
+    const opts='<option value="">اختر السورة</option>'+HALAQA_SURAH_NAMES.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join('');
+    from.innerHTML=opts;to.innerHTML=opts;
+    from.addEventListener('change',()=>{if(!to.value)to.value=from.value;halaqaUpdateRange(prefix)});
+    to.addEventListener('change',()=>halaqaUpdateRange(prefix));
+    ['FromAyah','ToAyah'].forEach(suffix=>document.getElementById('halaqa'+prefix+suffix)?.addEventListener('input',()=>halaqaUpdateRange(prefix)));
+  });
+}
+function halaqaBuildRange(prefix, strict=true){
+  const from=Number(document.getElementById('halaqa'+prefix+'FromSurah')?.value||0),to=Number(document.getElementById('halaqa'+prefix+'ToSurah')?.value||0);
+  const aRaw=document.getElementById('halaqa'+prefix+'FromAyah')?.value.trim()||'',bRaw=document.getElementById('halaqa'+prefix+'ToAyah')?.value.trim()||'';
+  if(!from&&!to)return '';
+  if(!from||!to){if(strict)throw Error('اختر سورة البداية وسورة النهاية، أو اترك الاختيارين فارغين.');return '';}
+  if(to<from){if(strict)throw Error('سورة النهاية يجب ألا تسبق سورة البداية.');return '';}
+  const a=aRaw?Number(aRaw):null,b=bRaw?Number(bRaw):null;
+  if((aRaw&&!Number.isInteger(a))||(bRaw&&!Number.isInteger(b))){if(strict)throw Error('أدخل أرقام آيات صحيحة.');return '';}
+  if(from===to){const max=HALAQA_AYAH_COUNTS[from-1];if((a!==null&&(a<1||a>max))||(b!==null&&(b<1||b>max))){if(strict)throw Error(`سورة ${HALAQA_SURAH_NAMES[from-1]} عدد آياتها ${max} فقط.`);return '';}
+    if((a===null)!==(b===null)){if(strict)throw Error('أدخل آية البداية والنهاية معاً، أو اتركهما فارغتين للسورة كاملة.');return '';}
+    if(a!==null&&b<a){if(strict)throw Error('آية النهاية يجب ألا تسبق آية البداية.');return '';}
+    return a===null?`سورة ${HALAQA_SURAH_NAMES[from-1]} كاملة`:`سورة ${HALAQA_SURAH_NAMES[from-1]} من الآية ${a} إلى الآية ${b}`;
+  }
+  if(a!==null&&(a<1||a>HALAQA_AYAH_COUNTS[from-1])){if(strict)throw Error(`سورة ${HALAQA_SURAH_NAMES[from-1]} عدد آياتها ${HALAQA_AYAH_COUNTS[from-1]} فقط.`);return '';}
+  if(b!==null&&(b<1||b>HALAQA_AYAH_COUNTS[to-1])){if(strict)throw Error(`سورة ${HALAQA_SURAH_NAMES[to-1]} عدد آياتها ${HALAQA_AYAH_COUNTS[to-1]} فقط.`);return '';}
+  if((a===null)!==(b===null)){if(strict)throw Error('للنطاق متعدد السور: أدخل آية البداية وآية النهاية معاً، أو اتركهما فارغتين للسور كاملة.');return '';}
+  return a===null?`من سورة ${HALAQA_SURAH_NAMES[from-1]} إلى سورة ${HALAQA_SURAH_NAMES[to-1]} (كاملتان مع السور بينهما)`:`من سورة ${HALAQA_SURAH_NAMES[from-1]} الآية ${a} إلى سورة ${HALAQA_SURAH_NAMES[to-1]} الآية ${b}`;
+}
+function halaqaUpdateRange(prefix){const el=document.getElementById('halaqa'+prefix+'Preview');if(!el)return;try{el.textContent=halaqaBuildRange(prefix,false)||'اختر سورة البداية والنهاية، واترك أرقام الآيات فارغة للسور الكاملة.';el.style.color='';}catch(e){el.textContent=e.message;el.style.color='#b42318';}}
+function halaqaResetRange(prefix){['FromSurah','ToSurah','FromAyah','ToAyah'].forEach(x=>{const el=document.getElementById('halaqa'+prefix+x);if(el)el.value='';});halaqaUpdateRange(prefix);}
+
 async function initHalaqa() {
+  halaqaFillSurahSelectors();
   if (!sb) { halaqaSetStatus('halaqaStudentStatus','خدمة الحلقات غير متاحة حالياً.'); return; }
-  halaqaInitSurahSelects();
   if ($('halaqaAssignmentDate') && !$('halaqaAssignmentDate').value) $('halaqaAssignmentDate').value = halaqaSaudiDate();
   const admin = await halaqaIsAdmin();
   if ($('halaqaAdminPanel')) $('halaqaAdminPanel').style.display = admin ? 'block' : 'none';
@@ -2756,25 +2534,15 @@ async function halaqaAddStudent() {
 async function halaqaSaveAssignment() {
   if (!(await halaqaIsAdmin())) return halaqaSetStatus('halaqaAssignmentStatus','غير مصرح لك بهذا الإجراء.',true);
   const studentId=$('halaqaAssignmentStudent')?.value, targetDate=$('halaqaAssignmentDate')?.value;
-  let memorization='',revision='';
-  try { memorization=halaqaBuildRecitation('Mem')||halaqaLegacyMemText; revision=halaqaBuildRecitation('Rev')||halaqaLegacyRevText; }
-  catch(e){ return halaqaSetStatus('halaqaAssignmentStatus',e.message,true); }
+  let memorization='', revision='';
+  try{memorization=halaqaBuildRange('Mem')+(($('halaqaMemorization')?.value.trim())?` — ${$('halaqaMemorization').value.trim()}`:'');revision=halaqaBuildRange('Rev')+(($('halaqaRevision')?.value.trim())?` — ${$('halaqaRevision').value.trim()}`:'');}
+  catch(e){return halaqaSetStatus('halaqaAssignmentStatus',e.message,true);}
   const note=$('halaqaNote')?.value.trim()||'';
   if(!studentId||!targetDate||(!memorization&&!revision&&!note)) return halaqaSetStatus('halaqaAssignmentStatus','اختر الطالب والتاريخ وحدد الحفظ أو المراجعة.',true);
-  const memErrors=Number($('halaqaMemErrors')?.value||0),revErrors=Number($('halaqaRevErrors')?.value||0);
-  if(!Number.isInteger(memErrors)||memErrors<0||!Number.isInteger(revErrors)||revErrors<0)return halaqaSetStatus('halaqaAssignmentStatus','أدخل عدداً صحيحاً غير سالب للأخطاء.',true);
-  halaqaSetStatus('halaqaAssignmentStatus','جارٍ حفظ التسميع والتقييم...');
-  const {error:assignmentError}=await sb.rpc('halaqa_admin_set_assignment',{p_student_id:studentId,p_target_date:targetDate,p_memorization:memorization,p_revision:revision,p_note:note});
-  if(assignmentError){console.warn(assignmentError);return halaqaSetStatus('halaqaAssignmentStatus','تعذر حفظ التسميع: '+assignmentError.message,true);}
-  const memRating=$('halaqaMemRating')?.value||null,revRating=$('halaqaRevRating')?.value||null;
-  const memNote=$('halaqaMemTeacherNote')?.value.trim()||'',revNote=$('halaqaRevTeacherNote')?.value.trim()||'';
-  const hasEvaluation=!!(memRating||revRating||memErrors>0||revErrors>0||memNote||revNote||$('halaqaRecitationStatus')?.value!=='completed');
-  if(hasEvaluation){
-    const {error:evaluationError}=await sb.rpc('halaqa_admin_save_evaluation',{p_student_id:studentId,p_target_date:targetDate,p_memorization_rating:memRating,p_memorization_errors:memErrors,p_memorization_teacher_note:memNote,p_revision_rating:revRating,p_revision_errors:revErrors,p_revision_teacher_note:revNote,p_recitation_status:$('halaqaRecitationStatus')?.value||'completed'});
-    if(evaluationError){console.warn(evaluationError);return halaqaSetStatus('halaqaAssignmentStatus','تم حفظ التسميع، لكن تعذر حفظ التقييم: '+evaluationError.message,true);}
-  }
-  halaqaResetAssignmentForm();
-  halaqaSetStatus('halaqaAssignmentStatus',hasEvaluation?'تم حفظ التسميع والتقييم بنجاح، وسيظهران للطالب.':'تم حفظ التسميع بنجاح، ويمكنك إضافة التقييم في المكان نفسه.');
+  const {error}=await sb.rpc('halaqa_admin_set_assignment',{p_student_id:studentId,p_target_date:targetDate,p_memorization:memorization,p_revision:revision,p_note:note});
+  if(error){console.warn(error);return halaqaSetStatus('halaqaAssignmentStatus','تعذر حفظ التسميع: '+error.message,true);}
+  $('halaqaMemorization').value='';$('halaqaRevision').value='';$('halaqaNote').value='';halaqaResetRange('Mem');halaqaResetRange('Rev');
+  halaqaSetStatus('halaqaAssignmentStatus','تم حفظ التسميع بنجاح، وسيظهر للطالب في صفحته.');
 }
 
 // تعديل بيانات الطالب أو تغيير رقمه السري
@@ -2858,12 +2626,8 @@ async function halaqaEditAssignment(studentId,date){
  if(error){alert('تعذر تحميل بيانات التسميع: '+error.message);return;}
  const row=(Array.isArray(data)?data:[]).find(x=>x.student_id===studentId);
  if(!row){alert('لم يتم العثور على سجل الطالب في هذا التاريخ.');return;}
- halaqaInitSurahSelects(); halaqaResetAssignmentForm();
  $('halaqaAssignmentStudent').value=studentId; $('halaqaAssignmentDate').value=date;
- const memOk=halaqaParseRecitation('Mem',row.memorization||''),revOk=halaqaParseRecitation('Rev',row.revision||'');
- if(!memOk&&row.memorization)halaqaSetStatus('halaqaAssignmentStatus','تنبيه: صيغة الحفظ القديمة نصية؛ حدّد السورة والآيات من جديد عند التعديل.',true);
- if(!revOk&&row.revision)halaqaSetStatus('halaqaAssignmentStatus','تنبيه: صيغة المراجعة القديمة نصية؛ حدّد السورة والآيات من جديد عند التعديل.',true);
- $('halaqaNote').value=row.note||'';
- halaqaOpenAdmin('assignment'); if(memOk||revOk)halaqaSetStatus('halaqaAssignmentStatus','عدّل التسميع والتقييم ثم اضغط حفظ.');
+ $('halaqaMemorization').value=row.memorization||''; $('halaqaRevision').value=row.revision||''; $('halaqaNote').value=row.note||''; halaqaResetRange('Mem');halaqaResetRange('Rev');
+ halaqaOpenAdmin('assignment'); halaqaSetStatus('halaqaAssignmentStatus','عدّل البيانات ثم اضغط حفظ التسميع. سيتم تحديث سجل الطالب في التاريخ نفسه.');
 }
 </script></body></html>
