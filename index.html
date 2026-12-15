@@ -328,6 +328,7 @@ header{position:relative;padding-top:76px!important}
     <button type="button" class="worship-card" onclick="go('adhkar')"><span style="font-size:27px">🌿</span><strong>الأذكار</strong><small>أذكار الصباح والمساء وغيرها</small></button>
     <button type="button" class="worship-card" onclick="go('tasbeeh')"><span style="font-size:27px">📿</span><strong>المسبحة</strong><small>تسبيح إلكتروني ويدوي</small></button>
     <button type="button" class="worship-card" onclick="go('halaqa')"><span style="font-size:27px">🕌</span><strong>الحلقة</strong><small>متابعة الحفظ والمراجعة مع المعلم</small></button>
+    <button type="button" class="worship-card" onclick="go('sharia')" style="grid-column:1/-1"><span style="font-size:27px">🎓</span><strong>طالب شريعة</strong><small>مناهج شرعية واختبارات — مادة القياس</small></button>
     <button type="button" class="worship-card" id="expandedPathEntry" onclick="openExpandedPath()" style="grid-column:1/-1"><span style="font-size:27px">📚</span><strong>متابعة العبادات المتقدمة</strong><small>سجل تفصيلي للعبادات والإنجازات اليومية</small></button>
   </div>
 </div>
@@ -664,6 +665,22 @@ header{position:relative;padding-top:76px!important}
   </div>
 </div>
 
+<section id="sharia" class="view">
+ <div class="row" style="margin-bottom:10px"><button type="button" class="secondary" onclick="go('worship')">← رجوع إلى العبادات</button></div>
+ <div class="panel" style="background:linear-gradient(135deg,#0a493b,#16745c);color:#fff"><div style="font-size:30px">🎓</div><h2 style="color:#fff">مسار طالب الشريعة</h2><p style="line-height:1.9;color:#e8f3ed">مادة القياس — المستوى الخامس، جامعة الإمام عبدالرحمن فيصل.</p></div>
+ <div class="panel"><h2>مادة القياس</h2><p class="muted">اختر المنهج أو الاختبار النهائي.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:9px">
+ <button type="button" class="worship-card" onclick="shariaShowSyllabus()"><span style="font-size:25px">📚</span><strong>منهج القياس</strong><small>شرح الصبورات الـ43 بالتدرج</small></button>
+ <button type="button" class="worship-card" onclick="shariaStartFinal()"><span style="font-size:25px">📝</span><strong>اختبار القياس النهائي</strong><small>اختبار شامل للمادة</small></button></div>
+ <div class="muted" id="shariaProgressText" style="margin-top:12px">لم يبدأ التقدم بعد.</div><div class="progress"><span id="shariaProgressBar" style="width:0%"></span></div></div>
+ <div id="shariaSyllabus" class="panel" style="display:none"><div class="row between"><h2>منهج القياس — الصبورات</h2><span class="muted">43 صبورة</span></div><p class="muted">افتح الصبورة بالترتيب. لا تُستكمل الكلمات غير الواضحة بالتخمين.</p><div id="shariaLessonList" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div></div>
+ <div id="shariaLesson" class="panel" style="display:none"><div class="row between"><button class="secondary" onclick="shariaBackToList()">← قائمة الصبورات</button><span id="shariaLessonNumber" class="muted"></span></div>
+ <h2 id="shariaLessonTitle" style="margin-top:12px"></h2><div id="shariaLessonBody" style="line-height:2"></div>
+ <div class="notice" style="margin:12px 0">هذا الدرس مرتبط بموضوع الصبورة في الملف. عند عدم وضوح كتابة أو تفصيل، لن أضيفه من خارجها.</div>
+ <h3>تدريب اختيار من متعدد</h3><div id="shariaMcq"></div><div id="shariaMcqFeedback" class="muted" style="margin:8px 0"></div>
+ <h3 style="margin-top:16px">سؤال مقالي</h3><p id="shariaEssayPrompt" style="line-height:1.9"></p><textarea id="shariaEssayAnswer" rows="4" placeholder="اكتب إجابتك هنا، ثم راجعها على الصبورة."></textarea>
+ <div class="row" style="margin-top:10px"><button onclick="shariaMarkComplete()">أنهيت دراسة الصبورة</button><button class="secondary" onclick="shariaNextLesson()">الصبورة التالية ←</button></div><div id="shariaLessonStatus" class="muted" style="margin-top:8px"></div></div>
+ <div id="shariaFinal" class="panel" style="display:none"><div class="row between"><button class="secondary" onclick="shariaShowSyllabus()">← العودة للمنهج</button><span class="muted">اختبار شامل</span></div><h2 style="margin-top:12px">اختبار القياس النهائي</h2><p class="muted">مراجعة على محاور الصبورات.</p><div id="shariaFinalQuestions"></div><button style="width:100%;margin-top:12px" onclick="shariaGradeFinal()">تصحيح الاختبار</button><div id="shariaFinalResult" class="notice" style="display:none;margin-top:12px"></div></div>
+</section>
 <nav class="tabs" id="tabs">
 <button type="button" class="active" data-view="home"><span class="tabicon">⌂</span>الرئيسية</button>
 <button type="button" data-view="prayers"><span class="tabicon">☾</span>الصلاة</button>
@@ -725,7 +742,7 @@ let pendingAccountNotice='';
 let pendingAccountReturnView='';
 let pendingAccountAction='';
 let lastCreatedFriendCode='';
-function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
+function go(id){const target=$(id);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));const parentTab=['quran','adhkar','tasbeeh','expanded','halaqa','sharia'].includes(id)?'worship':(id==='leaderboard'?'stats':(id==='guide'?'account':id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===parentTab));window.scrollTo(0,0);if(id==='stats'||id==='leaderboard')renderStats();if(id==='quran')initQuran();if(id==='leaderboard')renderLeaderboard();if(id==='quiz'){renderQuiz();loadFriends();}if(id==='account')updateAccount();if(id==='halaqa')initHalaqa()}
 
 // أُنْس: محادثة مرتبطة بدالة Supabase آمنة؛ لا يوضع مفتاح OpenAI في المتصفح.
 let unsConversation = [];
@@ -2849,4 +2866,81 @@ async function halaqaEditAssignment(studentId,date){
  $('halaqaMemorization').value=row.memorization||''; $('halaqaRevision').value=row.revision||''; $('halaqaNote').value=row.note||''; halaqaResetRange('Mem');halaqaResetRange('Rev');
  halaqaOpenAdmin('assignment'); halaqaSetStatus('halaqaAssignmentStatus','عدّل البيانات ثم اضغط حفظ التسميع. سيتم تحديث سجل الطالب في التاريخ نفسه.');
 }
+
+const shariaTopics = ["المناسبة وأثرها في اعتبار الوصف علة", "مراتب المناسبة والاعتبار", "مراتب الأوصاف وتقسيماتها", "تعريف المناسب ومسالك النظر فيه", "الأوصاف المناسبة وغير المناسبة", "تطبيقات على الأوصاف والمناسب", "تقسيم الأوصاف", "المؤثر والوصف في الأمثلة المرسومة", "المؤثر والمناسب في الصور الفقهية", "استكمال صور المؤثر والوصف", "مسالك العلة: عرض وتقسيم", "الدوران في العلوم التجريبية", "الدوران وتطبيقاته", "الدوران وعلاقته بإثبات العلة", "العلل والأوصاف: تقسيمات", "خطوات القياس ومقارنة القياس بالخبر", "شروط أركان القياس", "أنواع العلة والعلل القاصرة والمتعدية", "أركان القياس", "شروط القياس", "شروط القياس: استكمال", "شروط العلة والوصف", "شروط العلة: المساواة والاطراد", "تطبيقات على شروط القياس", "أمثلة القياس الفاسد (1)", "أمثلة القياس الفاسد (2)", "تخريج العلة وإثباتها", "السبب والشرط والعلة", "القياس والاستدلال ومباحث متصلة", "تقسيمات القياس والاعتراض عليه", "قوادح القياس والاعتراضات", "قوادح القياس: مسائل وتطبيقات", "تطبيقات الاعتراض على القياس", "الاعتراض على القياس: متابعة", "أمثلة تطبيقية على الاعتراضات", "مناقشة الاعتراضات وأجوبتها", "الاعتراض على العلة", "الاعتراضات المتعلقة بالوصف والعلة", "تخلف العلة وأثره في القياس", "مسائل في القياس الفاسد", "أجوبة الاعتراضات ومناقشتها", "استكمال مسائل الاعتراض", "خاتمة الصبورات: مسائل القياس والاعتراض"];
+const shariaProgressKey='hasib_sharia_qiyas_progress_v1';
+let shariaCurrent=0, shariaFinalAnswers={};
+function shariaGetProgress(){try{return JSON.parse(localStorage.getItem(shariaProgressKey)||'{}')}catch(e){return {}}}
+function shariaSaveProgress(p){localStorage.setItem(shariaProgressKey,JSON.stringify(p));shariaUpdateProgress()}
+function shariaUpdateProgress(){
+ const p=shariaGetProgress(),n=Object.keys(p).filter(k=>p[k]===true).length;
+ const t=$('shariaProgressText'),b=$('shariaProgressBar');
+ if(t)t.textContent=`أنجزت ${n} من 43 صبورة`;
+ if(b)b.style.width=(n/43*100)+'%';
+}
+function shariaShowSyllabus(){
+ ['shariaLesson','shariaFinal'].forEach(id=>$(id).style.display='none');
+ $('shariaSyllabus').style.display='block';
+ $('shariaLessonList').innerHTML=shariaTopics.map((title,i)=>{
+ const done=shariaGetProgress()[i+1]===true;
+ return `<button class="worship-card" type="button" onclick="shariaOpenLesson(${i})" style="text-align:right;position:relative">
+ <span style="font-size:12px;color:var(--gold)">الصبورة ${i+1}</span><strong>${title}</strong><small>${done?'✓ تمت دراستها':'افتح الشرح والتدريب'}</small></button>`;
+ }).join('');
+ shariaUpdateProgress();$('shariaSyllabus').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function shariaOpenLesson(i){
+ shariaCurrent=i;
+ $('shariaSyllabus').style.display='none';$('shariaFinal').style.display='none';$('shariaLesson').style.display='block';
+ $('shariaLessonNumber').textContent=`الصبورة ${i+1} من 43`;
+ $('shariaLessonTitle').textContent=shariaTopics[i];
+ $('shariaLessonBody').innerHTML=`
+ <p><strong>موضوع الصبورة:</strong> ${shariaTopics[i]}.</p>
+ <p>ابدأ بقراءة الصبورة الأصلية كاملة، ثم تتبّع العناوين والرسوم والأسهم والأمثلة كما رتّبها صاحب المقرر. لا تفصل العبارة عن الرسم المرتبط بها.</p>
+ <p><strong>طريقة المذاكرة:</strong></p><ol><li>اقرأ العنوان الرئيس في الصبورة.</li><li>اقرأ كل تعريف أو تقسيم أو شرط كما هو مكتوب.</li><li>اربط كل سهم أو جدول بالعبارة التي يشرحها.</li><li>أعد صياغة الفكرة بكلماتك دون إضافة مثال من خارج الصبورة.</li></ol>
+ <figure style="margin:12px 0"><img src="qiyas-boards/board-${String(i+1).padStart(2,'0')}.jpg" alt="الصبورة ${i+1} من ملف القياس" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px"><figcaption class="muted">الصورة الأصلية — الصفحة ${i+1} من الملف المرفق</figcaption></figure>
+ <p class="notice">ملاحظة: الشرح التفصيلي النصي لهذه الصبورة يحتاج تفريغًا حرفيًا موثوقًا للكتابة اليدوية؛ لذلك أعرض هنا الأصل وأوجّهك إلى عناصره بدل اختراع شرح قد يغيّر مراد المقرر.</p>`;
+ const opts=[shariaTopics[i],shariaTopics[(i+1)%43],shariaTopics[(i+7)%43],shariaTopics[(i+15)%43]];
+ const shuffled=opts.map((v,j)=>({v,correct:j===0})).sort((a,b)=>a.v.localeCompare(b.v,'ar'));
+ $('shariaMcq').innerHTML=`<p>أي عنوان يطابق موضوع هذه الصبورة؟</p>`+shuffled.map((o,j)=>`<label style="display:block;padding:8px;border:1px solid var(--line);border-radius:9px;margin:6px 0"><input type="radio" name="shariaMcq" value="${o.correct?'1':'0'}"> ${o.v}</label>`).join('')+`<button class="secondary" onclick="shariaCheckMcq()">تحقق من الإجابة</button>`;
+ $('shariaMcqFeedback').textContent='';
+ $('shariaEssayPrompt').textContent=`اكتب بأسلوبك خلاصة موضوع «${shariaTopics[i]}»، واذكر التعريفات أو الأقسام أو الشروط الواردة في الصبورة نفسها، مع المحافظة على ألفاظها.`;
+ $('shariaEssayAnswer').value='';
+ $('shariaLessonStatus').textContent=shariaGetProgress()[i+1]?'سبق أن أنهيت هذه الصبورة. يمكنك مراجعتها.':'';
+ $('shariaLesson').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function shariaCheckMcq(){
+ const v=document.querySelector('input[name="shariaMcq"]:checked');
+ $('shariaMcqFeedback').textContent=!v?'اختر إجابة أولاً.':(v.value==='1'?'إجابة صحيحة.':'ليست الإجابة الصحيحة؛ راجع عنوان الصبورة.');
+ $('shariaMcqFeedback').style.color=v&&v.value==='1'?'#16745c':'#a33';
+}
+function shariaMarkComplete(){
+ const p=shariaGetProgress();p[shariaCurrent+1]=true;shariaSaveProgress(p);
+ $('shariaLessonStatus').textContent='تم تسجيل إنجاز الصبورة على هذا الجهاز.';
+}
+function shariaNextLesson(){if(shariaCurrent<42)shariaOpenLesson(shariaCurrent+1);else shariaShowSyllabus()}
+function shariaBackToList(){shariaShowSyllabus()}
+function shariaStartFinal(){
+ $('shariaSyllabus').style.display='none';$('shariaLesson').style.display='none';$('shariaFinal').style.display='block';
+ const qs=[
+ ['ما أركان القياس التي تعرضها الصبورات؟',['الأصل والفرع وحكم الأصل والعلة','الراوي والمروي والمتن','الفرض والواجب والسنة','العام والخاص والمطلق'],0],
+ ['ما الموضوع الذي تتناوله الصبورات الأخيرة؟',['قوادح القياس والاعتراضات','أحكام الصلاة','أبواب الزكاة','مصطلح الحديث'],0],
+ ['أي موضوع يظهر ضمن مباحث الصبورات الأولى؟',['المناسبة ومسالك العلة','البيع بالتقسيط','أحكام المواريث','الجرح والتعديل'],0],
+ ['أي مصطلحات تميز مباحث القياس في الملف؟',['الأصل والفرع والعلة','السند والمتن والراوي','الناسخ والمنسوخ فقط','الإجماع والنسخ فقط'],0],
+ ['ما الذي تعرضه الصبورات في باب الاعتراض؟',['الاعتراضات والقوادح المتعلقة بالقياس والعلة','أحكام الأذكار','مخارج الحروف','أقسام الحديث'],0]
+ ];
+ $('shariaFinalQuestions').innerHTML=qs.map((q,i)=>`<div class="panel"><strong>${i+1}. ${q[0]}</strong>${q[1].map((a,j)=>`<label style="display:block;margin:8px 0"><input type="radio" name="shariaFinal${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('');
+ $('shariaFinalResult').style.display='none';shariaFinalAnswers={};
+ $('shariaFinal').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function shariaGradeFinal(){
+ const qs=[
+ ['الأصل والفرع وحكم الأصل والعلة',0],['قوادح القياس والاعتراضات',0],['المناسبة ومسالك العلة',0],
+ ['الأصل والفرع والعلة',0],['الاعتراضات والقوادح المتعلقة بالقياس والعلة',0]
+ ];
+ let score=0,answered=0;
+ qs.forEach((q,i)=>{const v=document.querySelector(`input[name="shariaFinal${i}"]:checked`);if(v){answered++;if(Number(v.value)===0)score++}});
+ const el=$('shariaFinalResult');el.style.display='block';
+ el.textContent=`نتيجتك: ${score} من ${qs.length}. أجبت عن ${answered} أسئلة. هذا اختبار تمهيدي على المحاور الظاهرة في الملف، وليس بديلاً عن اختبار تفصيلي لكل جزئية.`;
+}
+document.addEventListener('DOMContentLoaded',()=>{shariaUpdateProgress()});
 </script></body></html>
